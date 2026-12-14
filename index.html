@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hashim ALQassab portfolio</title>
+<meta name="claude:search" content="A dark personal portfolio website for a cybersecurity and AI student. It opens with a terminal window that prints the profile, then shows featured projects, an experience timeline, hackathon wins, certifications, a toolkit grid, education and contact links. Cyan on black, like a hacker console or a security researcher's homepage.">
+<meta name="description" content="Hashim ALQassab: CIS student, cybersecurity and AI enthusiast, Operations and Community Lead at Capsule Tahawul. Projects, experience, hackathon wins and certifications.">
+<meta property="og:title" content="Hashim ALQassab · HOQ">
+<meta property="og:description" content="Cybersecurity and AI enthusiast. Vulnerability discovery, IoT, AI and database projects.">
+<link rel="icon" href="avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root{color-scheme:dark;--bg:#000;--s1:#181818;--s2:#1f1f1f;--s3:#272727;--line:#313131;--ink:#f2f4f5;--dim:#a3abb0;--cy:#38d9e8;--cy2:#0e3d42;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(48px,8vw,96px)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-64px;background:var(--cy);color:#000;padding:8px 12px;border-radius:8px;font-weight:600;z-index:20}
+.skip:focus{top:16px}
+
+/* nav */
+nav{position:sticky;top:16px;z-index:10;display:flex;justify-content:center;padding:0 16px}
+nav .bar{display:flex;align-items:center;gap:4px;padding:4px;border-radius:9999px;background:rgb(24 24 24/.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);flex-wrap:wrap;justify-content:center}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:9999px;text-decoration:none;font:500 14px/20px Geist,sans-serif;color:var(--dim);transition:color .3s var(--ease),background-color .3s var(--ease)}
+nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--s3)}
+nav .home{gap:8px;color:var(--ink)}
+nav .home img{width:28px;height:28px;border-radius:9999px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;font:600 16px/24px Geist,sans-serif;text-decoration:none;transition:transform .5s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+.btn:active{transform:scale(.98)}
+.pri{background:var(--cy);color:#001417}
+.pri:hover{background:#7be6f0}
+.sec{border:1px solid var(--line);color:var(--ink)}
+.sec:hover{border-color:var(--cy);background:var(--s1)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:clamp(48px,8vw,96px)}
+.who{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:14px;line-height:20px;margin-bottom:24px}
+.who img{width:48px;height:48px;border-radius:9999px;border:1px solid var(--line)}
+h1{max-width:680px;font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#9b9b9b);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.lede{max-width:680px;margin-top:24px;font-size:18px;line-height:28px;color:var(--dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;color:var(--dim);font-size:14px;line-height:20px}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof i{color:var(--cy);font-size:18px}
+
+/* terminal picture */
+.term{position:relative;border-radius:16px;background:var(--s1);border:1px solid var(--line);box-shadow:0 32px 80px rgb(56 217 232/.10),0 0 0 1px rgb(56 217 232/.06);overflow:hidden}
+.term .top{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--s2);border:1px solid var(--line);border-width:0 0 1px;font-size:12px;line-height:16px;color:var(--dim)}
+.term .top b{width:12px;height:12px;border-radius:9999px;background:var(--s3);border:1px solid var(--line)}
+.term .top span{margin-left:8px}
+.term pre{margin:0;padding:24px;font:400 14px/24px "Geist Mono",monospace;color:var(--dim);white-space:pre-wrap;min-height:416px;overflow-x:auto}
+.term .p{color:var(--cy)}
+.term .k{color:var(--ink)}
+.term .g{color:#7ee2a8}
+.cur{display:inline-block;width:8px;height:16px;background:var(--cy);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* tagline */
+.tag{background:var(--s1)}
+.tag p{max-width:880px;margin:0 auto;text-align:center;font-weight:600;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em}
+.tag .w{opacity:.3;transition:opacity .5s var(--ease)}
+.tag .w.on{opacity:1}
+.tag .c{color:var(--cy)}
+
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing:-.01em}
+.head p{max-width:520px;color:var(--dim)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{border-radius:16px;background:var(--s1);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:16px;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.card:hover{transform:translateY(-4px);border-color:#3b5d61}
+.card.full{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}.card.full .txt{display:flex;flex-direction:column;gap:16px}.card.big{grid-column:span 4}.card.mid{grid-column:span 2}.card.half{grid-column:span 3}
+.ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--cy2);color:var(--cy);font-size:24px;flex:none}
+.card h3{font-weight:500;font-size:20px;line-height:28px}
+.card p{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{font:500 12px/16px Geist,sans-serif;padding:4px 8px;border-radius:9999px;border:1px solid var(--line);color:var(--dim)}
+.stats{display:flex;gap:32px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:600 36px/40px Geist,sans-serif;color:var(--ink)}
+.stats small{font-size:14px;line-height:20px;color:var(--dim)}
+
+/* experience timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 32px;position:relative;display:grid;gap:16px}
+.tl::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--cy),var(--line) 30%)}
+.tl>li{position:relative}
+.tl>li::before{content:"";position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:9999px;background:var(--bg);border:2px solid var(--line)}
+.tl>li.now::before{border-color:var(--cy);background:var(--cy2);box-shadow:0 0 0 4px rgb(56 217 232/.12)}
+.role{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start}
+.role .org{color:var(--dim);font-size:14px;line-height:20px;margin-top:4px}
+.role .when{font:400 12px/16px "Geist Mono",monospace;color:var(--dim);text-align:right;white-space:nowrap;padding-top:6px}
+.now .when{color:var(--cy)}
+.sub{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sub li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:14px;line-height:20px}
+.sub li span:last-child{font-family:"Geist Mono",monospace;font-size:12px;line-height:20px;color:var(--dim)}
+.sub b{font-weight:500}
+.sub small{display:block;color:var(--dim);font-size:14px;line-height:20px}
+
+/* wins */
+.win .rank{font:600 36px/40px Geist,sans-serif;color:var(--cy)}
+.win .k{font-size:14px;line-height:20px;color:var(--dim)}
+
+/* certifications */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px}
+.cert{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;background:var(--s1);border:1px solid var(--line);text-decoration:none;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+a.cert:hover{transform:translateY(-4px);border-color:var(--cy)}
+.cert.hot{border-color:#245a60}
+.cert h3{font-weight:500;font-size:16px;line-height:24px}
+.cert p{color:var(--dim);font-size:14px;line-height:20px;margin-top:4px}
+.cert .v{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;line-height:16px;color:var(--cy)}
+.cert .ic{width:40px;height:40px;font-size:20px;border-radius:10px}
+
+/* focus */
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.f{padding:24px;border-radius:16px;border:1px solid var(--line)}
+.f i{font-size:32px;color:var(--cy)}
+.f h3{margin-top:16px;font-weight:500;font-size:18px;line-height:28px}
+.f p{margin-top:8px;color:var(--dim);font-size:14px;line-height:20px}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tools div{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:12px;background:var(--s1);border:1px solid var(--line)}
+.tools b{font-weight:500;font-size:16px;line-height:24px}
+.tools small{font-size:12px;line-height:16px;color:var(--dim)}
+.tools .sec-t{border-color:#245a60}
+.tools .sec-t small{color:var(--cy)}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edu .card{gap:8px}
+.edu .k{font-size:14px;line-height:20px;color:var(--cy)}
+
+/* contact */
+.contact{background:var(--s1)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.links{display:grid;gap:8px}
+.links a{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .3s var(--ease),transform .5s var(--ease)}
+.links a:hover{border-color:var(--cy);transform:translateX(4px)}
+.links i{font-size:24px;color:var(--cy)}
+.links b{font-weight:500;display:block}
+.links small{color:var(--dim);font-size:14px;line-height:20px}
+.links .arr{margin-left:auto;color:var(--dim);font-size:18px}
+footer{padding:32px 0;color:var(--dim);font-size:14px;line-height:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:960px){
+ .edu{grid-template-columns:minmax(0,1fr)}
+ .hero,.contact .in{grid-template-columns:minmax(0,1fr)}
+ .card.big,.card.mid,.card.half{grid-column:span 6}.card.full{grid-template-columns:minmax(0,1fr)}
+ .focus{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ nav a:not(.home){padding:8px 10px}
+ nav .home span{display:none}
+ .focus,.edu{grid-template-columns:minmax(0,1fr)}
+ .term pre{min-height:0;font-size:12px;line-height:20px;padding:16px}
+ .role{grid-template-columns:minmax(0,1fr)}
+ .role .when{text-align:left;padding-top:0}
+ .tl{padding-left:24px}.tl>li::before{left:-24px}.tl::before{left:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ .tag .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+ <div class="bar">
+  <a class="home" href="#top" aria-current="page"><img src="avatar.png" alt=""><span>HOQ</span></a>
+  <a href="#work">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#certs">Certificates</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<main id="main">
+<section id="top" class="wrap hero">
+ <div>
+  <div class="who"><img src="avatar.png" alt="HOQ avatar: a hooded hacker with cyan eyes"><span>Hashim ALQassab · هاشم القصاب<br>Qatif, Saudi Arabia</span></div>
+  <h1>I find the weak spots<br>before someone else does</h1>
+  <p class="lede">Cybersecurity and AI enthusiast in my third year of Computer Information Systems. I lead operations and community at Capsule Tahawul, teach hands on tech workshops, and build the systems I want to protect: databases, IoT devices and AI tools.</p>
+  <div class="ctas">
+   <a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a>
+   <a class="btn sec" href="#work">See my projects</a>
+  </div>
+  <div class="proof">
+   <span><i class="ph ph-trophy"></i>2nd place, Global Game Jam 2026</span>
+   <span><i class="ph ph-shield-check"></i>TryHackMe Pre Security certified</span>
+   <span><i class="ph ph-users-three"></i>Operations and Community Lead, Capsule Tahawul</span>
+  </div>
+ </div>
+
+ <div class="term" role="img" aria-label="Terminal window printing Hashim's profile: role, focus areas, wins and current work">
+  <div class="top"><b></b><b></b><b></b><span class="mono">hoq@qatif: ~</span></div>
+<pre id="tty"><span class="p">hoq@qatif:~$</span> <span class="k">whoami</span>
+Hashim ALQassab · "Green Hacker"
+Operations &amp; Community Lead @ Capsule Tahawul
+
+<span class="p">hoq@qatif:~$</span> <span class="k">cat focus.txt</span>
+[+] Vulnerability discovery
+[+] Advanced threat detection
+[+] Purple team and ethical hacking
+[+] IoT, AI systems, database design
+
+<span class="p">hoq@qatif:~$</span> <span class="k">ls ~/wins</span>
+ggj2026_2nd_place/  agentx_smartgroot/
+skills_comp_cyber_5th/  barmajathon_3/
+
+<span class="p">hoq@qatif:~$</span> <span class="k">./status --now</span>
+<span class="g">studying</span>  CIS, third year at IAU
+<span class="g">learning</span>  Bug bounty hunting
+<span class="p">hoq@qatif:~$</span> <span class="cur"></span></pre>
+ </div>
+</section>
+
+<section class="tag band" aria-label="Mission" style="margin-top:clamp(48px,8vw,96px)">
+ <div class="wrap"><p id="tagline">Every system has a weak spot. <span class="c">I learn how things break</span> so organizations can keep their digital assets safe.</p></div>
+</section>
+
+<section id="work" class="band wrap">
+ <div class="head">
+  <h2>Featured projects</h2>
+  <p>Five builds that cover the stack I care about: teaching, data, hardware, AI and desktop software.</p>
+ </div>
+ <div class="grid">
+  <article class="card full">
+   <div class="txt">
+    <div class="ic"><i class="ph ph-circuitry"></i></div>
+    <h3>Arduino workshop guide</h3>
+    <p>An interactive Arabic companion page for the Intro to Arduino workshop I delivered at Capsule Tahawul. It takes beginners from zero to their first smart project: parts explained one by one, a tour of the Arduino IDE, four graded exercises, a cheat sheet and fixes for the six most common problems.</p>
+    <div class="ctas" style="margin-top:0"><a class="btn sec" href="https://hoqsyber.github.io/intro-to-Arduino" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out"></i>Open the live guide</a><a class="btn sec" href="https://github.com/HOQsyber/intro-to-Arduino" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Source</a></div>
+   </div>
+   <div>
+    <div class="stats"><div><b>16</b><small>GitHub stars, my most starred repo</small></div><div><b>7</b><small>sections</small></div><div><b>4</b><small>exercises</small></div></div>
+    <div class="chips" style="margin-top:24px"><span>Arduino UNO</span><span>HC SR04 distance sensor</span><span>Buzzer alarm</span><span>HTML</span><span>Arabic</span></div>
+   </div>
+  </article>
+  <article class="card big">
+   <div class="ic"><i class="ph ph-first-aid-kit"></i></div>
+   <h3>Hospital Management System database</h3>
+   <p>A full MySQL design for running a hospital: patients, staff, appointments and records, with triggers and stored procedures that keep the data consistent.</p>
+   <div class="stats"><div><b>17</b><small>tables</small></div><div><b>25</b><small>queries</small></div></div>
+   <div class="chips"><span>MySQL</span><span>Schema design</span><span>Stored procedures</span></div>
+  </article>
+  <article class="card mid">
+   <div class="ic"><i class="ph ph-function"></i></div>
+   <h3>AI Math Solver</h3>
+   <p>Reads a math problem in plain language, classifies the equation type with NLP and solves it. Ships as the <span class="mono">HOQ_py</span> library with a scientific calculator. Built for Barmajathon 3.</p>
+   <div class="chips"><span>Python</span><span>NLP</span><span>Competition</span></div>
+  </article>
+  <article class="card half">
+   <div class="ic"><i class="ph ph-house-line"></i></div>
+   <h3>Smart Home on Arduino</h3>
+   <p>An IoT home with an RFID door lock, a PIR motion sensor, a stepper motor that opens an umbrella cover and an LCD status display.</p>
+   <div class="chips"><span>Arduino</span><span>RFID</span><span>Sensors</span><span>C++</span></div>
+  </article>
+  <article class="card half">
+   <div class="ic"><i class="ph ph-coffee"></i></div>
+   <h3>HOQapp</h3>
+   <p>A multi panel Java Swing desktop app that bundles a calculator, a currency converter, a notepad and text tools in one window.</p>
+   <div class="chips"><span>Java</span><span>Swing</span><span>Desktop</span></div>
+  </article>
+ </div>
+</section>
+
+<section id="experience" class="band wrap">
+ <div class="head">
+  <h2>Experience</h2>
+  <p>Training others, running student communities and shipping tech work for real teams, alongside my degree.</p>
+ </div>
+ <ol class="tl">
+  <li class="now"><article class="card">
+   <div class="role"><div><h3>Operations and Community Lead</h3><p class="org">Capsule Tahawul initiative · Internship · Saihat, hybrid</p></div><span class="when">Oct 2025 – Present</span></div>
+   <p>I help run a tech training initiative whose free sessions range from Security+ prep to ethical hacking fundamentals. During the cooperative training program I delivered the Intro to Arduino workshop and supported several other workshops and training sessions.</p>
+   <div class="chips"><span>Community</span><span>Operations</span><span>Workshops</span><span>Arduino</span></div>
+  </article></li>
+  <li><article class="card">
+   <div class="role"><div><h3>Technology and Digital Transformation Team Member</h3><p class="org">منظومة لوبك (Lubak) · Part time · Remote</p></div><span class="when">Aug 2025 – Jan 2026</span></div>
+   <p>Front end work for the team's digital transformation efforts.</p>
+   <div class="chips"><span>React.js</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+  </article></li>
+  <li><article class="card">
+   <div class="role"><div><h3>Student Advisor</h3><p class="org">Leen Training Center · Saihat, remote</p></div><span class="when">Feb 2024 – Jan 2026</span></div>
+   <p>Guided students preparing for the Aramco Apprenticeship Program admission test, with academic support aimed at exam success.</p>
+   <div class="chips"><span>Mentoring</span><span>Student support</span><span>Marketing</span></div>
+  </article></li>
+  <li><article class="card">
+   <div class="role"><div><h3>Student club leadership</h3><p class="org">Imam Abdulrahman Bin Faisal University · Dammam, hybrid</p></div><span class="when">Jan 2025 – Jun 2026</span></div>
+   <p>Organized events and workshops across four university clubs, coordinating logistics and speakers.</p>
+   <ul class="sub">
+    <li><span><b>Activities Committee Member</b><small>CCSIT Club</small></span><span>Jan 2025 – Jun 2026</span></li>
+    <li><span><b>Activities Committee Member</b><small>AI and Robot Club</small></span><span>Sep 2025 – Jun 2026</span></li>
+    <li><span><b>Deputy, Activities Committee</b><small>Tech Entrepreneurship Club</small></span><span>Sep 2025 – Jan 2026</span></li>
+    <li><span><b>Volunteer Hours and Membership Officer</b><small>Programming Club</small></span><span>Sep 2025 – Jan 2026</span></li>
+   </ul>
+  </article></li>
+  <li><article class="card">
+   <div class="role"><div><h3>Volunteering</h3><p class="org">Speaking and peer support</p></div><span class="when">2025</span></div>
+   <ul class="sub">
+    <li><span><b>Speaker, Data and Business Vision initiative</b><small>CCSIT Club · shared tips on data analysis and AI with students</small></span><span>Apr 2025</span></li>
+    <li><span><b>Student Advisor, Academic Advising Friends</b><small>Imam Abdulrahman Bin Faisal University · helped students use the support platform and its resources</small></span><span>Feb 2025</span></li>
+   </ul>
+  </article></li>
+ </ol>
+</section>
+
+<section id="wins" class="band wrap" aria-labelledby="wh">
+ <div class="head"><h2 id="wh">Wins and hackathons</h2><p>Competitions where I build under pressure with a team.</p></div>
+ <div class="grid">
+  <article class="card half win">
+   <span class="rank">2nd place</span>
+   <h3>Global Game Jam 2026 at KFUPM Gaming+</h3>
+   <p>In 48 hours our team built <b>Last Decision</b>, a psychological horror game with a visual Turing test: players must tell real human memories from AI mimics to survive a corrupted system.</p>
+   <div class="chips"><span>Jan 2026</span><span>Game jam</span><span>48 hours</span></div>
+  </article>
+  <article class="card half win">
+   <span class="rank">5th place</span>
+   <h3>Technical Skills Competition, cybersecurity</h3>
+   <p>Ranked fifth across Qatif in the cybersecurity track, hosted by the Technical College in Qatif (TVTC).</p>
+   <div class="chips"><span>Apr 2024</span><span>Cybersecurity</span></div>
+  </article>
+  <article class="card half win">
+   <span class="rank">Stage 1 cleared</span>
+   <h3>AgentX Hackathon, Eastern Province</h3>
+   <p>We pitched <b>SmartGroot</b>, an AI and IoT system for plant nurseries that reads conditions in real time, works out what each plant actually needs instead of following a fixed schedule, estimates resource savings and flags faults early.</p>
+   <div class="chips"><span>2026</span><span>AI</span><span>IoT</span><span>Team of five</span></div>
+  </article>
+  <article class="card half win">
+   <span class="rank">Competitor</span>
+   <h3>Barmajathon 3</h3>
+   <p>Built the AI Math Solver, which reads math problems in plain language and solves them through the <span class="mono">HOQ_py</span> library.</p>
+   <div class="chips"><span>Python</span><span>NLP</span></div>
+  </article>
+ </div>
+</section>
+
+<section id="certs" class="band wrap">
+ <div class="head"><h2>Licenses and certifications</h2><p>Security first, then AI, Python and software design. Each link opens the issuer's own record.</p></div>
+ <div class="certs" id="certlist"></div>
+</section>
+
+<section class="band wrap" aria-labelledby="fh">
+ <div class="head"><h2 id="fh">What I work on</h2></div>
+ <div class="focus">
+  <div class="f"><i class="ph ph-shield-check"></i><h3>Cybersecurity</h3><p>Vulnerability discovery, threat detection and purple team practice on TryHackMe and real targets in scope.</p></div>
+  <div class="f"><i class="ph ph-cpu"></i><h3>IoT</h3><p>Arduino builds that connect sensors, locks and motors, and the security questions that come with them.</p></div>
+  <div class="f"><i class="ph ph-brain"></i><h3>AI systems</h3><p>NLP tools and AI agents that turn plain language and sensor data into decisions a program can act on.</p></div>
+  <div class="f"><i class="ph ph-database"></i><h3>Database design</h3><p>Normalized schemas, triggers and procedures that keep critical data correct.</p></div>
+ </div>
+</section>
+
+<section id="skills" class="band wrap">
+ <div class="head">
+  <h2>Toolkit</h2>
+  <p>Security tools first, then the languages and platforms I build with.</p>
+ </div>
+ <div class="tools" id="tools"></div>
+</section>
+
+<section class="band wrap" aria-labelledby="eh">
+ <div class="head"><h2 id="eh">Education</h2></div>
+ <div class="edu">
+  <div class="card"><span class="k">Sep 2024 – Present · third year</span><h3>BSc, Computer Information Systems</h3><p>Imam Abdulrahman Bin Faisal University. Active member of the College of Computer Science Club, the Programming Club and the Health Club.</p></div>
+  <div class="card"><span class="k">Hands on practice</span><h3>Ethical hacking and bug bounty</h3><p>TryHackMe labs with Kali Linux, Burp Suite, Metasploit, Wireshark and Snort.</p></div>
+  <div class="card"><span class="k">GitHub Skills courses</span><h3>Secure and modern GitHub workflows</h3><p>Completed exercises on CodeQL code scanning, GitHub Copilot, GitHub Pages, pull request review and Markdown.</p></div>
+ </div>
+</section>
+</main>
+
+<section id="contact" class="contact band">
+ <div class="wrap in">
+  <div>
+   <h2>Let's work on something secure</h2>
+   <p class="lede">Open to internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.</p>
+   <div class="ctas"><a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a></div>
+  </div>
+  <div class="links" id="links"></div>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Hashim ALQassab · HOQ</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const tools=[
+ ["Kali Linux","Security",1],["Burp Suite","Security",1],["Metasploit","Security",1],["Wireshark","Security",1],["Snort","Security",1],["Hashcat","Security",1],["TryHackMe","Security",1],
+ ["Python","Language"],["C++","Language"],["Java","Language"],["C#","Language"],["JavaScript","Language"],["Bash","Language"],
+ ["React","Web"],["HTML and CSS","Web"],["MySQL","Data"],["Git","Workflow"],["Linux","Platform"],["Arduino","Hardware"],["Unity","Games"]
+];
+document.getElementById('tools').innerHTML=tools.map(([n,c,s])=>`<div class="${s?'sec-t':''}"><b>${n}</b><small>${c}</small></div>`).join('');
+
+const certs=[
+ ["ph-shield-check","Pre Security","TryHackMe · Jun 2025","https://tryhackme.com/certificate/THM-XPVHKDA8VQ",1],
+ ["ph-lock-key","Introduction to Cybersecurity Essentials","Coursera · Jan 2025","https://www.coursera.org/account/accomplishments/records/FXGAS9T9T2QM",1],
+ ["ph-robot","Agent Architect","Founderz with Microsoft Learn · Dec 2026","https://learn.founderz.com/certificate/agent-architect/24f66679-650e-4da9-9d57-746752fee5fd"],
+ ["ph-brain","Prerequisite Courses of Artificial Intelligence: Python Basics","Coursera · Dec 2025","https://www.coursera.org/account/accomplishments/badge/xN-89X1RQNmfvPV9UZDZIw"],
+ ["ph-file-py","Python Classes and Inheritance","Coursera · Dec 2025","https://www.coursera.org/account/accomplishments/records/8N22SMJV9MK7"],
+ ["ph-file-py","Python Functions, Files, and Dictionaries","Coursera · Dec 2025","https://www.coursera.org/account/accomplishments/records/IRE72V1QOEBR"],
+ ["ph-coffee","Fundamentals of OOP in Java","Satr (منصة سطر) · Nov 2025",""],
+ ["ph-cube","3D Game Development with Unity","Programming Club, IAU · Sep 2024",""]
+];
+document.getElementById('certlist').innerHTML=certs.map(([i,n,m,u,h])=>{
+ const body=`<div class="ic"><i class="ph ${i}"></i></div><div><h3>${n}</h3><p>${m}</p>${u?'<span class="v">Verify credential <i class="ph ph-arrow-up-right"></i></span>':''}</div>`;
+ return u?`<a class="cert${h?' hot':''}" href="${u}" target="_blank" rel="noopener">${body}</a>`:`<div class="cert${h?' hot':''}">${body}</div>`;
+}).join('');
+
+const links=[
+ ["ph-linkedin-logo","LinkedIn","in/hashimalqassab","https://www.linkedin.com/in/hashimalqassab"],
+ ["ph-github-logo","GitHub","HOQsyber","https://github.com/HOQsyber"],
+ ["ph-telegram-logo","Telegram","HOQ_Club_H","https://t.me/HOQ_Club_H"],
+ ["ph-x-logo","X","125Hashem139","https://x.com/125Hashem139"],
+ ["ph-link","All links","linktr.ee/HOQ_Hack","https://linktr.ee/HOQ_Hack"]
+];
+document.getElementById('links').innerHTML=links.map(([i,n,h,u])=>`<a href="${u}" target="_blank" rel="noopener"><i class="ph ${i}"></i><span><b>${n}</b><small>${h}</small></span><i class="ph ph-arrow-up-right arr"></i></a>`).join('');
+
+const tg=document.getElementById('tagline');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){
+ const wrapWords=node=>{
+  [...node.childNodes].forEach(n=>{
+   if(n.nodeType===3){
+    const f=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t=>{
+     if(!t.trim()){f.appendChild(document.createTextNode(t));return}
+     const s=document.createElement('span');s.className='w';s.textContent=t;f.appendChild(s);
+    });
+    n.replaceWith(f);
+   }else wrapWords(n);
+  });
+ };
+ wrapWords(tg);
+ const words=[...tg.querySelectorAll('.w')];
+ const wordObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');wordObs.unobserve(e.target)}});
+ },{rootMargin:'0px 0px -35% 0px'});
+ words.forEach((w,i)=>{w.style.transitionDelay=(i%6)*60+'ms';wordObs.observe(w)});
+}
+
+const navLinks=[...document.querySelectorAll('nav a')];
+const secObs=new IntersectionObserver(es=>{
+ es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  navLinks.forEach(a=>a.removeAttribute('aria-current'));
+  const a=navLinks.find(a=>a.getAttribute('href')==='#'+e.target.id);
+  if(a)a.setAttribute('aria-current','page');
+ });
+},{rootMargin:'-45% 0px -50% 0px'});
+['top','work','experience','certs','contact'].forEach(id=>secObs.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
