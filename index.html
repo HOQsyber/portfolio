@@ -202,6 +202,39 @@ a.cert:hover{transform:translateY(-4px);border-color:var(--cy)}
 .links .arr{margin-left:auto;color:var(--dim);font-size:18px}
 footer{padding:32px 0;color:var(--dim);font-size:14px;line-height:20px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
+   MIT License, Copyright (c) Praashoo7 (Prashant). Scoped as .sgrid and recoloured */
+.sgrid{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;width:14em;align-items:center;justify-content:center;margin-top:40px;font-size:16px}
+.sg-back{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:90deg;width:11em;height:11em;border-radius:10px;background:linear-gradient(270deg,#38d9e8,#1b7c86,#0b2f33);box-shadow:inset 0 0 180px 5px rgb(255 255 255/.55);z-index:-2;transition:opacity .4s ease-in-out}
+.sgrid .sc{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:0;background:rgb(255 255 255/.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid transparent;color:var(--b);font-size:30px;text-decoration:none;transition:.4s ease-in-out,.2s background-color ease-in-out}
+.sgrid .sc:nth-child(1){border-top-left-radius:10px}
+.sgrid .sc:nth-child(3){border-top-right-radius:10px}
+.sgrid .sc:nth-child(7){border-bottom-left-radius:10px}
+.sgrid .sc:nth-child(9){border-bottom-right-radius:10px}
+.sgrid .sc i,.sgrid .sc img{opacity:0;transition:.2s ease-in-out}
+.sgrid .sc img{width:30px;height:30px}
+.sgrid .sc img.w{filter:brightness(0) invert(1)}
+.sgrid .sc[style*="#000"],.sgrid .sc[style*="#24292f"]{color:#e8eef0}
+.sgrid .hub img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 14px rgb(56 217 232/.5)}
+.sg-t{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font-size:.7em;line-height:1.1;color:#031416;text-align:center;font-weight:700;letter-spacing:.33em;z-index:3;pointer-events:none;transition:.4s ease-in-out}
+.sgrid:is(:hover,:focus-within,.open){cursor:pointer}
+.sgrid:is(:hover,:focus-within,.open) .sg-back,.sgrid:is(:hover,:focus-within,.open) .sg-t{opacity:0}
+.sgrid:is(:hover,:focus-within,.open) .sc{margin:3px;border-radius:10px;box-shadow:0 4px 30px rgb(0 0 0/.1);border:1px solid rgb(56 217 232/.3);background:rgb(255 255 255/.04)}
+.sgrid:is(:hover,:focus-within,.open) .sc :is(i,img){opacity:1}
+.sgrid .sc:not(.hub):is(:hover,:focus-visible){background:var(--b);color:#fff;outline:none}
+.sgrid .sc:not(.hub):is(:hover,:focus-visible) img{filter:brightness(0) invert(1)}
+.sgrid .hub{cursor:default}
+@media(prefers-reduced-motion:reduce){.sgrid .sc,.sg-back,.sg-t{transition:none}}
+.totop{position:fixed;right:20px;top:50%;z-index:30;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;border-radius:50%;background:rgb(10 16 18/.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cy);font-size:20px;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.5);opacity:0;visibility:hidden;translate:12px 0;transition:opacity .3s var(--ease),translate .3s var(--ease),visibility .3s,box-shadow .3s var(--ease)}
+.totop.on{opacity:1;visibility:visible;translate:0 0}
+.totop:hover{box-shadow:0 0 0 4px rgb(56 217 232/.15),0 0 24px rgb(56 217 232/.35)}
+.totop:hover i{animation:upb .6s var(--ease)}
+.totop:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.totop svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;fill:none;stroke-width:2.5}
+.totop circle{stroke:var(--line)}
+.totop .pr{stroke:var(--cy);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0)*100)}
+@keyframes upb{40%{translate:0 -5px}}
+@media(max-width:600px){.totop{right:12px;width:42px;height:42px;margin-top:-21px;font-size:18px}}
 
 @media(max-width:960px){
  .edu{grid-template-columns:minmax(0,1fr)}
@@ -239,6 +272,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy .spr{position:relative;z-index:1;transition:translate .35s var(--ease)}
 .buddy .say{z-index:4}
 .buddy .bod.sit .spr{translate:0 22px}
+.buddy .bod{touch-action:none;cursor:grab}
+.buddy.held .bod{cursor:grabbing}
+.buddy.held .shadow,.buddy.held .hide{opacity:0}
 .buddy .bod.tall .say{bottom:calc(100% + 64px)}
 .buddy.acting .hide{opacity:0;pointer-events:none}
 .buddy .prop{position:absolute;left:50%;bottom:0;width:0;height:0;pointer-events:none}
@@ -560,12 +596,30 @@ skills_comp_cyber_5th/  barmajathon_3/
    <h2>Let's work on something secure</h2>
    <p class="lede">Open to internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.</p>
    <div class="ctas"><a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a></div>
+   <!-- From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
+        MIT License, Copyright (c) Praashoo7 (Prashant)
+        Adapted: cyan theme, Phosphor icons and Hashim's own links -->
+   <div class="sgrid" id="sgrid" role="navigation" aria-label="Find me online">
+    <a class="sc" style="--b:#0a66c2" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i aria-hidden="true" class="ph-duotone ph-linkedin-logo"></i></a>
+    <a class="sc" style="--b:#000" href="https://x.com/125Hashem139" target="_blank" rel="noopener" title="X" aria-label="X"><i aria-hidden="true" class="ph ph-x-logo"></i></a>
+    <a class="sc" style="--b:#88cc14" href="https://tryhackme.com/p/HOQ2006Hack" target="_blank" rel="noopener" title="TryHackMe" aria-label="TryHackMe"><img class="w" src="icons/thm.svg" alt=""></a>
+    <a class="sc" style="--b:#24292f" href="https://github.com/HOQsyber" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i aria-hidden="true" class="ph-duotone ph-github-logo"></i></a>
+    <span class="sc hub" aria-hidden="true"><img src="avatar.png" alt=""></span>
+    <a class="sc" style="--b:#29b6f6" href="https://t.me/HOQ_Club_H" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><i aria-hidden="true" class="ph-duotone ph-telegram-logo"></i></a>
+    <a class="sc" style="--b:#2ea44f" href="https://linktr.ee/HOQ_Hack" target="_blank" rel="noopener" title="All links" aria-label="All links on Linktree"><i aria-hidden="true" class="ph-duotone ph-link"></i></a>
+    <a class="sc" style="--b:#00979d" href="https://hoqsyber.github.io/intro-to-Arduino" target="_blank" rel="noopener" title="Arduino workshop guide" aria-label="Arduino workshop guide"><img src="icons/arduino.svg" alt=""></a>
+    <a class="sc" style="--b:#1b8f9b" href="https://github.com/HOQsyber/portfolio" target="_blank" rel="noopener" title="This site's source" aria-label="Source code of this site"><i aria-hidden="true" class="ph-duotone ph-code"></i></a>
+    <p class="sg-t" aria-hidden="true">HOVER<br><br>TO<br><br>CONNECT</p>
+    <div class="sg-back" aria-hidden="true"></div>
+   </div>
   </div>
   <div class="links" id="links"></div>
  </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 Hashim ALQassab · HOQ</span><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Hashim ALQassab · HOQ</span></div></footer>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle class="pr" cx="24" cy="24" r="22" pathLength="100"/></svg><i aria-hidden="true" class="ph ph-arrow-up"></i></a>
 
 <div class="buddy" id="buddy" hidden>
  <button class="bod" type="button" aria-label="Mini Hashim. Poke him">
@@ -601,10 +655,10 @@ skills_comp_cyber_5th/  barmajathon_3/
  const clearProp=()=>{prop.innerHTML='';bod.classList.remove('sit','tall');root.classList.remove('acting');orb=null};
  const imgs={};let loaded=0;
  for(const k in SPR){const im=new Image();im.onload=()=>{if(++loaded===Object.keys(SPR).length)start()};im.src='sprites/'+k+'.webp';imgs[k]=im}
- let x=0,dir=1,anim='idle',frame=0,ft=0,seq=null,state=null,sayT=0,last=0,busy=false;
+ let x=0,y=0,vy=0,drag=null,dragged=false,dir=1,anim='idle',frame=0,ft=0,seq=null,state=null,sayT=0,last=0,busy=false;
  const setAnim=(k,f=0)=>{anim=k;frame=f;const[w,h,n]=SPR[k];spr.style.width=w+'px';spr.style.height=h+'px';spr.style.backgroundImage=`url(sprites/${k}.webp)`;spr.style.backgroundSize=`${w*n}px ${h}px`;draw()};
  const draw=()=>{spr.style.backgroundPosition=`${-frame*SPR[anim][0]}px 0`};
- const place=()=>{bod.style.transform=`translateX(${x}px)`;const k=innerWidth<600?.8:1,bw=bod.offsetWidth,sw=say.offsetWidth,cx=x+bw*k/2;const l=Math.max(8,Math.min(innerWidth-sw*k-8,cx-sw*k/2));say.style.setProperty('--sl',(l-x)/k+'px');say.style.setProperty('--ax',(cx-l)/k+'px');root.querySelector('.hide').style.transform=`translateX(${x+SPR[anim][0]*(innerWidth<600?.8:1)}px)`};
+ const place=()=>{bod.style.transform=`translate(${x}px,${-y}px)`;const k=innerWidth<600?.8:1,bw=bod.offsetWidth,sw=say.offsetWidth,cx=x+bw*k/2;const l=Math.max(8,Math.min(innerWidth-sw*k-8,cx-sw*k/2));say.style.setProperty('--sl',(l-x)/k+'px');say.style.setProperty('--ax',(cx-l)/k+'px');root.querySelector('.hide').style.transform=`translateX(${x+SPR[anim][0]*(innerWidth<600?.8:1)}px)`};
  const maxX=()=>innerWidth-SPR.run[0]-(innerWidth<600?16:32);
  const talk=(html,ms=2600)=>{say.innerHTML=html;place();say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),ms)};
  const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -635,6 +689,7 @@ skills_comp_cyber_5th/  barmajathon_3/
  function tick(t){const dt=Math.min(64,t-(last||t));last=t;
   if(orb){oa+=dt/1100;const n=orb.length;orb.forEach((el,i)=>{const g=oa+i*2*Math.PI/n,c=Math.cos(g),s=Math.sin(g);el.style.transform=`translate(${c*62-11}px,${s*12-42}px) scale(${.75+.25*(s+1)/2})`;el.style.zIndex=s>0?3:0;el.style.opacity=.5+.5*(s+1)/2})}
   if(state){state.t+=dt;state.el+=dt;
+   if(state.grav){vy+=2200*dt/1000;y=Math.max(0,y-vy*dt/1000);place();if(y===0){state=null;land()}requestAnimationFrame(tick);return}
    if(state.target!==undefined){x+=dir*state.speed*dt/1000;if((dir>0&&x>=state.target)||(dir<0&&x<=state.target)){x=state.target;place();const d=state.done;state=null;d();requestAnimationFrame(tick);return}place()}
    if(state.drift){x=Math.max(8,Math.min(maxX(),x+state.drift*dt/700));place()}
    const[,ms]=state.frames[state.i];
@@ -654,7 +709,16 @@ skills_comp_cyber_5th/  barmajathon_3/
  const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const id=e.target.id||e.target.getAttribute('aria-labelledby');if(!ACTS[id]||id===cur)continue;cur=id;
   if(reduce.matches||root.hidden)continue;clearTimeout(actT);actT=setTimeout(()=>{if(started&&!busy)act(cur)},500)}},{rootMargin:'-45% 0px -45% 0px'});
  document.querySelectorAll('section').forEach(s=>io.observe(s));
- bod.addEventListener('click',()=>{if(reduce.matches){talk(TASKS[Math.floor(Math.random()*TASKS.length)]);return}poke()});
+ // drag him anywhere; on release he drops back to the floor
+ const RIDE=['Thanks for the ride!','Put me down gently next time','Wheee!','I can see my code from up there'];
+ function land(){vy=0;go({anim:'land',frames:[[0,110],[1,130],[2,220],[3,300]],done:()=>{busy=false;root.classList.remove('held');talk(RIDE[Math.floor(Math.random()*RIDE.length)],2200);idle(2200)}})}
+ bod.addEventListener('pointerdown',e=>{if(reduce.matches||e.button>0)return;drag={sx:e.clientX,sy:e.clientY,ox:x,oy:y,on:false};bod.setPointerCapture(e.pointerId)});
+ bod.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.on){if(Math.hypot(dx,dy)<6)return;drag.on=true;dragged=true;busy=true;clearProp();say.classList.remove('on');root.classList.add('held');bod.classList.toggle('flip',dx<0);go({anim:'stumble',frames:[[0,200],[1,200]],loop:true})}
+  const w=bod.offsetWidth;x=Math.max(8,Math.min(innerWidth-w-8,drag.ox+dx));y=Math.max(0,Math.min(innerHeight-130,drag.oy-dy));place()});
+ const release=()=>{if(drag&&drag.on){vy=0;if(y<4){y=0;place();land()}else go({anim:'jump',frames:[[2,9999]],loop:true,grav:true})}drag=null};
+ bod.addEventListener('pointerup',release);bod.addEventListener('pointercancel',release);
+ bod.addEventListener('click',()=>{if(dragged){dragged=false;return}if(reduce.matches){talk(TASKS[Math.floor(Math.random()*TASKS.length)]);return}poke()});
  root.querySelector('.hide').addEventListener('click',()=>{root.hidden=true;state=null;clearProp()});
  addEventListener('resize',()=>{x=Math.min(x,maxX());place()});
  reduce.addEventListener('change',()=>location.reload());
@@ -698,6 +762,15 @@ const links=[
  ["ph-link","All links","linktr.ee/HOQ_Hack","https://linktr.ee/HOQ_Hack"]
 ];
 document.getElementById('links').innerHTML=links.map(([i,n,h,u])=>`<a href="${u}" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ${i}"></i><span><b>${n}</b><small>${h}</small></span><i aria-hidden="true" class="ph ph-arrow-up-right arr"></i></a>`).join('');
+
+// back to top: fixed on the right, ring fills with scroll progress
+const tt=document.getElementById('totop');
+const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;tt.classList.toggle('on',scrollY>400);tt.style.setProperty('--p',max>0?Math.min(1,scrollY/max):0)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// social grid: on touch screens the first tap opens the grid, the next tap follows a link
+const sg=document.getElementById('sgrid');
+sg.addEventListener('click',e=>{if(matchMedia('(hover: none)').matches&&!sg.classList.contains('open')){e.preventDefault();sg.classList.add('open')}});
+document.addEventListener('click',e=>{if(!sg.contains(e.target))sg.classList.remove('open')});
 
 const tg=document.getElementById('tagline');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
