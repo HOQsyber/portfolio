@@ -214,6 +214,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .role .when{text-align:left;padding-top:0}
  .tl{padding-left:24px}.tl>li::before{left:-24px}.tl::before{left:5px}
 }
+/* mini me */
+.buddy{position:fixed;left:0;bottom:0;z-index:25;width:0;height:0;pointer-events:none}
+.buddy .bod{position:absolute;bottom:0;left:0;display:block;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
+.buddy .spr{display:block;background-repeat:no-repeat;filter:drop-shadow(0 6px 6px rgb(0 0 0/.55)) drop-shadow(0 0 14px rgb(56 217 232/.18))}
+.buddy .bod.flip .spr{transform:scaleX(-1)}
+.buddy .bod:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:12px}
+.buddy .shadow{position:absolute;left:50%;bottom:2px;width:46px;height:8px;margin-left:-23px;border-radius:50%;background:radial-gradient(rgb(56 217 232/.35),transparent 70%);pointer-events:none}
+.buddy .say{position:absolute;bottom:calc(100% + 10px);left:var(--sl,0);transform:translateY(4px);opacity:0;white-space:nowrap;pointer-events:none;font:500 12px/16px "Geist Mono",monospace;color:var(--ink);background:rgb(10 16 18/.92);border:1px solid #245a60;border-radius:10px;padding:6px 10px;box-shadow:0 8px 24px rgb(0 0 0/.5);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.buddy .say::after{content:"";position:absolute;left:var(--ax,50%);top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#245a60}
+.buddy .say.on{opacity:1;transform:none}
+.buddy .say b{color:var(--cy);font-weight:500}
+.buddy .hide{position:absolute;bottom:20px;left:6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--dim);display:grid;place-items:center;font-size:12px;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s var(--ease)}
+.buddy:hover .hide,.buddy:focus-within .hide{opacity:1}
+.buddy[hidden]{display:none}
+@media(max-width:600px){.buddy .bod{scale:.8}.buddy .say{font-size:11px}}
+@media(hover:none){.buddy .hide{opacity:.75}}
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
  .tag .w{opacity:1}
@@ -498,6 +514,64 @@ skills_comp_cyber_5th/  barmajathon_3/
 </section>
 
 <footer><div class="wrap"><span>© 2026 Hashim ALQassab · HOQ</span><a href="#top">Back to top</a></div></footer>
+
+<div class="buddy" id="buddy" hidden>
+ <button class="bod" type="button" aria-label="Mini Hashim. Poke him">
+  <span class="shadow" aria-hidden="true"></span>
+  <span class="say" aria-hidden="true"></span>
+  <span class="spr" aria-hidden="true"></span>
+ </button>
+ <button class="hide" type="button" aria-label="Hide mini Hashim"><i aria-hidden="true" class="ph ph-x"></i></button>
+</div>
+<script>
+{
+ const SPR={idle:[45,91,4],front:[39,91,4],run:[61,91,6],jump:[65,125,4],stumble:[75,84,2],fall:[79,86,5],land:[58,97,4]};
+ const root=document.getElementById('buddy'),bod=root.querySelector('.bod'),spr=root.querySelector('.spr'),say=root.querySelector('.say');
+ const TASKS=['Hunting for weak spots…','Running an <b>nmap</b> scan','Reading the OWASP Top 10','Wiring an Arduino','Pinging <b>localhost</b>','Reviewing a pull request','Coffee break ☕','Patching a bug'];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const imgs={};let loaded=0;
+ for(const k in SPR){const im=new Image();im.onload=()=>{if(++loaded===Object.keys(SPR).length)start()};im.src='sprites/'+k+'.webp';imgs[k]=im}
+ let x=0,dir=1,anim='idle',frame=0,ft=0,seq=null,state=null,sayT=0,last=0,busy=false;
+ const setAnim=(k,f=0)=>{anim=k;frame=f;const[w,h,n]=SPR[k];spr.style.width=w+'px';spr.style.height=h+'px';spr.style.backgroundImage=`url(sprites/${k}.webp)`;spr.style.backgroundSize=`${w*n}px ${h}px`;draw()};
+ const draw=()=>{spr.style.backgroundPosition=`${-frame*SPR[anim][0]}px 0`};
+ const place=()=>{bod.style.transform=`translateX(${x}px)`;const k=innerWidth<600?.8:1,bw=bod.offsetWidth,sw=say.offsetWidth,cx=x+bw*k/2;const l=Math.max(8,Math.min(innerWidth-sw*k-8,cx-sw*k/2));say.style.setProperty('--sl',(l-x)/k+'px');say.style.setProperty('--ax',(cx-l)/k+'px');root.querySelector('.hide').style.transform=`translateX(${x+SPR[anim][0]*(innerWidth<600?.8:1)}px)`};
+ const maxX=()=>innerWidth-SPR.run[0]-(innerWidth<600?16:32);
+ const talk=(html,ms=2600)=>{say.innerHTML=html;place();say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),ms)};
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ // a "state" is {anim, frames:[[frame,ms],...], loop, dur, move, done}
+ function go(s){state=s;state.i=0;state.t=0;state.el=0;setAnim(s.anim,s.frames[0][0])}
+ function idle(ms=rnd(2200,5200)){go({anim:'idle',frames:[[0,1400],[1,900],[2,140],[3,1200]],loop:true,dur:ms,done:next})}
+ function run(){const to=Math.max(16,Math.min(maxX(),rnd(16,maxX())));if(Math.abs(to-x)<80)return idle(1500);dir=to>x?1:-1;bod.classList.toggle('flip',dir<0);go({anim:'run',frames:[0,1,2,3,4,5].map(f=>[f,85]),loop:true,target:to,speed:innerWidth<600?110:150,done:()=>idle()})}
+ function jump(){go({anim:'jump',frames:[[0,160],[1,140],[2,220],[3,180]],drift:dir*70,done:()=>idle(1800)})}
+ function task(){go({anim:'front',frames:[[0,1600],[1,700],[2,140],[3,1400]],loop:true,dur:3200,done:()=>idle(1200)});talk(TASKS[Math.floor(Math.random()*TASKS.length)],3000)}
+ function next(){const r=Math.random();if(r<.5)run();else if(r<.68)jump();else task()}
+ function poke(){if(busy)return;busy=true;say.classList.remove('on');
+  go({anim:'stumble',frames:[[0,170],[1,200]],drift:-dir*24,done:()=>{
+   go({anim:'fall',frames:[[0,170],[1,170],[2,170],[3,190],[4,1500]],done:()=>{
+    talk('I\'m fine. Found a bug though.',2400);
+    go({anim:'land',frames:[[2,260],[3,300]],done:()=>{busy=false;idle(2400)}})}})}})}
+ function tick(t){const dt=Math.min(64,t-(last||t));last=t;
+  if(state){state.t+=dt;state.el+=dt;
+   if(state.target!==undefined){x+=dir*state.speed*dt/1000;if((dir>0&&x>=state.target)||(dir<0&&x<=state.target)){x=state.target;place();const d=state.done;state=null;d();requestAnimationFrame(tick);return}place()}
+   if(state.drift){x=Math.max(8,Math.min(maxX(),x+state.drift*dt/700));place()}
+   const[,ms]=state.frames[state.i];
+   if(state.t>=ms){state.t=0;state.i++;
+    if(state.i>=state.frames.length){if(state.loop)state.i=0;else{const d=state.done;state=null;d();requestAnimationFrame(tick);return}}
+    frame=state.frames[state.i][0];draw()}
+   if(state.dur&&state.el>=state.dur){const d=state.done;state=null;d()}
+  }
+  requestAnimationFrame(tick)}
+ function start(){
+  root.hidden=false;x=maxX();dir=-1;place();
+  if(reduce.matches){setAnim('idle');bod.classList.add('flip');return}
+  bod.classList.add('flip');idle(2600);setTimeout(()=>talk('Hi, I\'m mini <b>HOQ</b>'),900);requestAnimationFrame(tick);
+ }
+ bod.addEventListener('click',()=>{if(reduce.matches){talk(TASKS[Math.floor(Math.random()*TASKS.length)]);return}poke()});
+ root.querySelector('.hide').addEventListener('click',()=>{root.hidden=true;state=null});
+ addEventListener('resize',()=>{x=Math.min(x,maxX());place()});
+ reduce.addEventListener('change',()=>location.reload());
+}
+</script>
 
 <script>
 {
