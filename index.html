@@ -204,19 +204,19 @@ footer{padding:32px 0;color:var(--dim);font-size:14px;line-height:20px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
    MIT License, Copyright (c) Praashoo7 (Prashant). Scoped as .sgrid and recoloured */
-.sgrid{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;width:14em;align-items:center;justify-content:center;margin-top:40px;font-size:16px}
-.sg-back{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:90deg;width:11em;height:11em;border-radius:10px;background:linear-gradient(270deg,#38d9e8,#1b7c86,#0b2f33);box-shadow:inset 0 0 180px 5px rgb(255 255 255/.55);z-index:-2;transition:opacity .4s ease-in-out}
-.sgrid .sc{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:0;background:rgb(255 255 255/.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid transparent;color:var(--b);font-size:30px;text-decoration:none;transition:.4s ease-in-out,.2s background-color ease-in-out}
+.sgrid{--s:92px;position:relative;isolation:isolate;display:flex;flex-wrap:wrap;width:calc(var(--s)*3 + 44px);align-items:center;justify-content:center;justify-self:center;font-size:16px}
+.sg-back{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:90deg;width:calc(var(--s)*3 - 4px);height:calc(var(--s)*3 - 4px);border-radius:10px;background:linear-gradient(270deg,#38d9e8,#1b7c86,#0b2f33);box-shadow:inset 0 0 180px 5px rgb(255 255 255/.55);z-index:-2;transition:opacity .4s ease-in-out}
+.sgrid .sc{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:var(--s);height:var(--s);border-radius:0;background:rgb(255 255 255/.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid transparent;color:var(--b);font-size:40px;text-decoration:none;transition:.4s ease-in-out,.2s background-color ease-in-out}
 .sgrid .sc:nth-child(1){border-top-left-radius:10px}
 .sgrid .sc:nth-child(3){border-top-right-radius:10px}
 .sgrid .sc:nth-child(7){border-bottom-left-radius:10px}
 .sgrid .sc:nth-child(9){border-bottom-right-radius:10px}
 .sgrid .sc i,.sgrid .sc img{opacity:0;transition:.2s ease-in-out}
-.sgrid .sc img{width:30px;height:30px}
+.sgrid .sc img{width:40px;height:40px}
 .sgrid .sc img.w{filter:brightness(0) invert(1)}
 .sgrid .sc[style*="#000"],.sgrid .sc[style*="#24292f"]{color:#e8eef0}
-.sgrid .hub img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 14px rgb(56 217 232/.5)}
-.sg-t{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font-size:.7em;line-height:1.1;color:#031416;text-align:center;font-weight:700;letter-spacing:.33em;z-index:3;pointer-events:none;transition:.4s ease-in-out}
+.sgrid .hub img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 14px rgb(56 217 232/.5)}
+.sg-t{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font-size:.9em;line-height:1.1;color:#031416;text-align:center;font-weight:700;letter-spacing:.33em;z-index:3;pointer-events:none;transition:.4s ease-in-out}
 .sgrid:is(:hover,:focus-within,.open){cursor:pointer}
 .sgrid:is(:hover,:focus-within,.open) .sg-back,.sgrid:is(:hover,:focus-within,.open) .sg-t{opacity:0}
 .sgrid:is(:hover,:focus-within,.open) .sc{margin:3px;border-radius:10px;box-shadow:0 4px 30px rgb(0 0 0/.1);border:1px solid rgb(56 217 232/.3);background:rgb(255 255 255/.04)}
@@ -234,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .totop circle{stroke:var(--line)}
 .totop .pr{stroke:var(--cy);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0)*100)}
 @keyframes upb{40%{translate:0 -5px}}
-@media(max-width:600px){.totop{right:12px;width:42px;height:42px;margin-top:-21px;font-size:18px}}
+@media(max-width:600px){.sgrid{--s:76px}.sgrid .sc{font-size:32px}.totop{right:12px;width:42px;height:42px;margin-top:-21px;font-size:18px}}
 
 @media(max-width:960px){
  .edu{grid-template-columns:minmax(0,1fr)}
@@ -596,7 +596,8 @@ skills_comp_cyber_5th/  barmajathon_3/
    <h2>Let's work on something secure</h2>
    <p class="lede">Open to internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.</p>
    <div class="ctas"><a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a></div>
-   <!-- From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
+  </div>
+  <!-- From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
         MIT License, Copyright (c) Praashoo7 (Prashant)
         Adapted: cyan theme, Phosphor icons and Hashim's own links -->
    <div class="sgrid" id="sgrid" role="navigation" aria-label="Find me online">
@@ -612,8 +613,6 @@ skills_comp_cyber_5th/  barmajathon_3/
     <p class="sg-t" aria-hidden="true">HOVER<br><br>TO<br><br>CONNECT</p>
     <div class="sg-back" aria-hidden="true"></div>
    </div>
-  </div>
-  <div class="links" id="links"></div>
  </div>
 </section>
 
@@ -754,14 +753,7 @@ document.getElementById('certlist').innerHTML=certs.map(([i,n,m,u,h])=>{
  return u?`<a class="cert${h?' hot':''}" href="${u}" target="_blank" rel="noopener">${body}</a>`:`<div class="cert${h?' hot':''}">${body}</div>`;
 }).join('');
 
-const links=[
- ["ph-linkedin-logo","LinkedIn","in/hashimalqassab","https://www.linkedin.com/in/hashimalqassab"],
- ["ph-github-logo","GitHub","HOQsyber","https://github.com/HOQsyber"],
- ["ph-telegram-logo","Telegram","HOQ_Club_H","https://t.me/HOQ_Club_H"],
- ["ph-x-logo","X","125Hashem139","https://x.com/125Hashem139"],
- ["ph-link","All links","linktr.ee/HOQ_Hack","https://linktr.ee/HOQ_Hack"]
-];
-document.getElementById('links').innerHTML=links.map(([i,n,h,u])=>`<a href="${u}" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ${i}"></i><span><b>${n}</b><small>${h}</small></span><i aria-hidden="true" class="ph ph-arrow-up-right arr"></i></a>`).join('');
+
 
 // back to top: fixed on the right, ring fills with scroll progress
 const tt=document.getElementById('totop');
