@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hashim ALQassab portfolio</title>
-<meta name="claude:search" content="A dark personal portfolio website for a cybersecurity and AI student. It opens with a terminal window floating over a slowly turning 3D network globe with an energy core and orbital rings, then shows featured projects, an experience timeline, hackathon wins, certifications, a toolkit grid, education and contact links. Cyan on black, like a hacker console or a security researcher's homepage.">
+<meta name="claude:search" content="A dark personal portfolio website for a cybersecurity and AI student. It opens with a terminal window floating over a slowly turning 3D network globe with an energy core and orbital rings, then shows featured projects, an experience timeline, workshops taught with a quote from an organizer, hackathon wins, a TryHackMe training log, certifications, a toolkit grid, education and contact links. Cyan on black, like a hacker console or a security researcher's homepage.">
 <meta name="description" content="Hashim ALQassab: CIS student, cybersecurity and AI enthusiast, Operations and Community Lead at Capsule Tahawul. Projects, experience, hackathon wins and certifications.">
 <meta property="og:title" content="Hashim ALQassab · HOQ">
 <meta property="og:description" content="Cybersecurity and AI enthusiast. Vulnerability discovery, IoT, AI and database projects.">
@@ -131,6 +131,22 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .sub b{font-weight:500}
 .sub small{display:block;color:var(--dim);font-size:14px;line-height:20px}
 
+/* teaching */
+.quote{grid-column:span 6;margin:0;padding:32px;border-radius:16px;border:1px solid #245a60;background:radial-gradient(120% 160% at 0 0,rgb(56 217 232/.13),transparent 60%),var(--s1)}
+.quote .qm{font-size:40px;color:var(--cy);filter:drop-shadow(0 0 8px rgb(56 217 232/.6))}
+.quote blockquote{margin:12px 0 0;max-width:880px;font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.3;letter-spacing:-.01em}
+.quote figcaption{margin-top:16px;color:var(--dim);font-size:14px;line-height:20px}
+.meta{font:400 12px/16px "Geist Mono",monospace;color:var(--cy)}
+
+/* tryhackme */
+.thm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start;margin-bottom:16px}
+.thm .lead{display:flex;flex-direction:column;gap:16px}
+.groups{display:grid;gap:16px}
+.groups div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.groups b{width:100%;font-weight:500;font-size:14px;line-height:20px}
+.groups span{font:500 12px/16px Geist,sans-serif;padding:4px 8px;border-radius:9999px;border:1px solid var(--line);color:var(--dim)}
+.groups span.hot{border-color:#245a60;color:var(--cy)}
+
 /* wins */
 .win .rank{font:600 36px/40px Geist,sans-serif;color:var(--cy);text-shadow:0 0 10px rgb(56 217 232/.35)}
 .win .k{font-size:14px;line-height:20px;color:var(--dim)}
@@ -160,7 +176,9 @@ a.cert:hover{transform:translateY(-4px);border-color:var(--cy)}
 .tools .sec-t small{color:var(--cy)}
 
 /* education */
-.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.edu .links-s{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:14px;line-height:20px}
+.edu .links-s a{color:var(--cy);display:inline-flex;align-items:center;min-height:24px}
 .edu .card{gap:8px}
 .edu .k{font-size:14px;line-height:20px;color:var(--cy)}
 
@@ -182,6 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .hero,.contact .in{grid-template-columns:minmax(0,1fr)}
  .stage::after{background:linear-gradient(90deg,rgb(0 0 0/.7),rgb(0 0 0/.35) 60%,rgb(0 0 0/.15)),linear-gradient(transparent 35%,#000 60%)}
  .card.big,.card.mid,.card.half{grid-column:span 6}.card.full{grid-template-columns:minmax(0,1fr)}
+ .thm{grid-template-columns:minmax(0,1fr)}
  .focus{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
@@ -314,8 +333,8 @@ skills_comp_cyber_5th/  barmajathon_3/
  <ol class="tl">
   <li class="now"><article class="card">
    <div class="role"><div><h3>Operations and Community Lead</h3><p class="org">Capsule Tahawul initiative · Internship · Saihat, hybrid</p></div><span class="when">Oct 2025 – Present</span></div>
-   <p>I help run a tech training initiative whose free sessions range from Security+ prep to ethical hacking fundamentals. During the cooperative training program I delivered the Intro to Arduino workshop and supported several other workshops and training sessions.</p>
-   <div class="chips"><span>Community</span><span>Operations</span><span>Workshops</span><span>Arduino</span></div>
+   <p>I help run a tech training initiative whose free sessions range from Security+ prep to ethical hacking fundamentals. I completed its cooperative training program, run with Fatimah Hassan Alsaba Business Services, where I delivered the Intro to Arduino workshop, led sessions on GitHub and README writing for web development trainees, and supported other workshops.</p>
+   <div class="chips"><span>Community</span><span>Operations</span><span>Cooperative training</span><span>Workshops</span></div>
   </article></li>
   <li><article class="card">
    <div class="role"><div><h3>Technology and Digital Transformation Team Member</h3><p class="org">منظومة لوبك (Lubak) · Part time · Remote</p></div><span class="when">Aug 2025 – Jan 2026</span></div>
@@ -338,13 +357,53 @@ skills_comp_cyber_5th/  barmajathon_3/
    </ul>
   </article></li>
   <li><article class="card">
-   <div class="role"><div><h3>Volunteering</h3><p class="org">Speaking and peer support</p></div><span class="when">2025</span></div>
+   <div class="role"><div><h3>Volunteering</h3><p class="org">Exhibitions, speaking and peer support</p></div><span class="when">2025 – 2026</span></div>
    <ul class="sub">
+    <li><span><b>Projects team, Horizon Exhibition on smart cities</b><small>AI and Robot Club booth · six zones from a smart traffic light to a smart home, in an event built on 750+ volunteer hours</small></span><span>Apr 2026</span></li>
     <li><span><b>Speaker, Data and Business Vision initiative</b><small>CCSIT Club · shared tips on data analysis and AI with students</small></span><span>Apr 2025</span></li>
     <li><span><b>Student Advisor, Academic Advising Friends</b><small>Imam Abdulrahman Bin Faisal University · helped students use the support platform and its resources</small></span><span>Feb 2025</span></li>
    </ul>
   </article></li>
  </ol>
+</section>
+
+<section id="teaching" class="band wrap" aria-labelledby="th">
+ <div class="head"><h2 id="th">Workshops I've taught</h2><p>I learn by building, then I teach what I built. From high school students to university trainees.</p></div>
+ <div class="grid">
+  <figure class="quote">
+   <i aria-hidden="true" class="ph-duotone ph-quotes qm"></i>
+   <blockquote>“The students were so into it they didn't want to leave. Thanks to HASHIM ALQASSAB for pulling it off flawlessly.”</blockquote>
+   <figcaption>Qasim Al Mahfoodh, Capsule Tahawul initiative, on the Arduino workshop for high schoolers</figcaption>
+  </figure>
+  <article class="card half">
+   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-circuitry"></i></div>
+   <span class="meta">Jul 25, 2026 · Saihat · 4 hours</span>
+   <h3>Intro to Arduino for high school students</h3>
+   <p>Microcontrollers, C++ basics, sensors and motors through small hands on builds. Delivered with Capsule Tahawul and Fatimah Hassan Alsaba Business Services, with a team of four teaching assistants.</p>
+   <div class="chips"><span>Instructor</span><span>Arduino</span><span>C++</span><span>Arabic</span></div>
+  </article>
+  <article class="card half">
+   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-cpu"></i></div>
+   <span class="meta">May 13–14, 2026 · IAU College of Computer Science</span>
+   <h3>Arduino Fundamentals bootcamp</h3>
+   <p>Two days of sessions on embedded programming, hands on projects and turning ideas into working electronics. Organized by the Programming Club and CCSIT Club with the Applied College Club and Technovators.</p>
+   <div class="chips"><span>Presenter</span><span>Embedded</span><span>Bootcamp</span></div>
+  </article>
+  <article class="card half">
+   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-git-branch"></i></div>
+   <span class="meta">Summer 2026 · Capsule Tahawul</span>
+   <h3>Working well with GitHub</h3>
+   <p>A guided session for web development trainees on version control, collaborating on code and documenting a project's progress on GitHub.</p>
+   <div class="chips"><span>Session lead</span><span>Git</span><span>GitHub</span></div>
+  </article>
+  <article class="card half">
+   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-read-cv-logo"></i></div>
+   <span class="meta">Summer 2026 · Capsule Tahawul</span>
+   <h3>README files and a professional LinkedIn</h3>
+   <p>Week three of the web development cooperative program: writing a README that explains setup and usage, and building a LinkedIn presence that opens doors. Co presented.</p>
+   <div class="chips"><span>Co presenter</span><span>Documentation</span><span>Career</span></div>
+  </article>
+ </div>
 </section>
 
 <section id="wins" class="band wrap" aria-labelledby="wh">
@@ -365,7 +424,7 @@ skills_comp_cyber_5th/  barmajathon_3/
   <article class="card half win">
    <span class="rank">Stage 1 cleared</span>
    <h3>AgentX Hackathon, Eastern Province</h3>
-   <p>We pitched <b>SmartGroot</b>, an AI and IoT system for plant nurseries that reads conditions in real time, works out what each plant actually needs instead of following a fixed schedule, estimates resource savings and flags faults early.</p>
+   <p>We pitched <b>SmartGroot</b>, an AI and IoT system for plant nurseries that reads conditions in real time, works out what each plant actually needs instead of following a fixed schedule, estimates resource savings and flags faults early. Built for the smart nurseries challenge set by the National Center for Vegetation Cover Development and Combating Desertification, at a hackathon with Aramco as platinum sponsor.</p>
    <div class="chips"><span>2026</span><span>AI</span><span>IoT</span><span>Team of five</span></div>
   </article>
   <article class="card half win">
@@ -379,6 +438,22 @@ skills_comp_cyber_5th/  barmajathon_3/
 
 <section id="certs" class="band wrap">
  <div class="head"><h2>Licenses and certifications</h2><p>Security first, then AI, Python and software design. Each link opens the issuer's own record.</p></div>
+ <article class="card thm">
+  <div class="lead">
+   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-terminal-window"></i></div>
+   <h3>TryHackMe training log</h3>
+   <p>Hands on rooms I've completed and shared, from computer basics to real CVEs and the OWASP Top 10 2025.</p>
+   <div class="stats"><div><b>30+</b><small>rooms completed</small></div><div><b>4</b><small>module badges</small></div></div>
+   <div class="ctas" style="margin-top:0"><a class="btn sec" href="https://tryhackme.com/p/HOQ2006Hack" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-arrow-square-out"></i>HOQ2006Hack on TryHackMe</a></div>
+  </div>
+  <div class="groups">
+   <div><b>Web attacks</b><span class="hot">OWASP Top 10 2025: Application Design Flaws</span><span class="hot">OWASP Top 10 2025: Insecure Data Handling</span><span class="hot">Broken Access Control</span></div>
+   <div><b>Real world exploits</b><span class="hot">Moniker Link (CVE 2024 21413)</span><span>Passwords: A Cracking Christmas</span></div>
+   <div><b>Defense and response</b><span>Intro to Logs</span><span>Intro to IR and IM</span><span>Network Security Essentials</span><span>Become a Defender</span><span>Security Engineer Intro</span></div>
+   <div><b>Cryptography</b><span>Encryption: Crypto 101</span><span>Cryptography Concepts</span><span>The CIA Triad</span></div>
+   <div><b>Foundations</b><span>Network Fundamentals module</span><span>Linux Fundamentals and Linux Shells</span><span>Windows Fundamentals</span><span>Operating System Security</span><span>Cloud and virtualisation</span></div>
+  </div>
+ </article>
  <div class="certs" id="certlist"></div>
 </section>
 
@@ -405,7 +480,8 @@ skills_comp_cyber_5th/  barmajathon_3/
  <div class="edu">
   <div class="card"><span class="k">Sep 2024 – Present · third year</span><h3>BSc, Computer Information Systems</h3><p>Imam Abdulrahman Bin Faisal University. Active member of the College of Computer Science Club, the Programming Club and the Health Club.</p></div>
   <div class="card"><span class="k">Hands on practice</span><h3>Ethical hacking and bug bounty</h3><p>TryHackMe labs with Kali Linux, Burp Suite, Metasploit, Wireshark and Snort.</p></div>
-  <div class="card"><span class="k">GitHub Skills courses</span><h3>Secure and modern GitHub workflows</h3><p>Completed exercises on CodeQL code scanning, GitHub Copilot, GitHub Pages, pull request review and Markdown.</p></div>
+  <div class="card"><span class="k">GitHub Skills and Microsoft Learn</span><h3>Secure and modern GitHub workflows</h3><p>Earned the GitHub Foundations Part 1 trophy and Microsoft Learn badges for Git, Codespaces, GitHub Projects, Copilot, code scanning, pull requests and Markdown, plus hands on GitHub Skills exercises.</p><div class="links-s"><a href="https://github.com/HOQsyber/skills-introduction-to-codeql" target="_blank" rel="noopener">CodeQL</a><a href="https://github.com/HOQsyber/skills-getting-started-with-github-copilot" target="_blank" rel="noopener">Copilot</a><a href="https://github.com/HOQsyber/skills-review-pull-requests" target="_blank" rel="noopener">PR review</a><a href="https://github.com/HOQsyber/skills-introduction-to-git" target="_blank" rel="noopener">Git</a><a href="https://github.com/HOQsyber/skills-communicate-using-markdown" target="_blank" rel="noopener">Markdown</a></div></div>
+  <div class="card"><span class="k">May 2025 · Robot Academy</span><h3>Robot building and programming</h3><p>A course with Future Skills from the Ministry of Communications and IT for nominated IAU and KFUPM students: programming a robot through turns, curves and a maze in Scratch and Python.</p></div>
  </div>
 </section>
 </main>
