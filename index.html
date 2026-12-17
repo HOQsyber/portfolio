@@ -150,6 +150,28 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .quote blockquote{margin:12px 0 0;max-width:880px;font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.3;letter-spacing:-.01em}
 .quote figcaption{margin-top:16px;color:var(--dim);font-size:14px;line-height:20px}
 .meta{font:400 12px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--cy)}
+.quote{padding:24px 28px}
+.quote blockquote{font-size:clamp(18px,2vw,22px)}
+/* workshops: horizontal cinematic rail */
+.rail{position:relative;margin-top:24px;--cw:min(380px,80vw)}
+.track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px calc(50% - var(--cw)/2) 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.track:focus-visible{outline-offset:-2px}
+.slide{flex:0 0 var(--cw);scroll-snap-align:center;gap:12px;opacity:.38;scale:.9;filter:saturate(.4);transition:opacity .5s var(--ease),scale .5s var(--ease),filter .5s var(--ease),border-color .3s var(--ease),box-shadow .5s var(--ease)}
+.slide.on{opacity:1;scale:1;filter:none;border-color:#245a60;box-shadow:0 24px 60px -20px rgb(56 217 232/.35)}
+.slide h3{font-size:18px;line-height:26px}
+.slide p{font-size:14px;line-height:22px}
+.rail-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--s1);color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.rb:hover{border-color:var(--cy);color:var(--cy)}
+.rb:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--ink)}
+[dir=rtl] .rb i{scale:-1 1}
+.dots{display:flex;gap:6px}
+.dots button{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:4px;border-radius:4px;background:var(--line);transition:width .4s var(--ease),background-color .4s var(--ease)}
+.dots button[aria-current]::before{width:24px;background:var(--cy);box-shadow:0 0 10px rgb(56 217 232/.6)}
+.cert .v.nv{color:var(--dim)}
 
 /* tryhackme */
 .thm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start;margin-bottom:16px}
@@ -488,40 +510,47 @@ skills_comp_cyber_5th/  barmajathon_3/
 
 <section id="teaching" class="band wrap" aria-labelledby="th">
  <div class="head"><h2 id="th">Workshops I've taught</h2><p>I learn by building, then I teach what I built. From high school students to university trainees.</p></div>
- <div class="grid">
-  <figure class="quote">
+ <figure class="quote">
    <i aria-hidden="true" class="ph-duotone ph-quotes qm"></i>
    <blockquote>“The students were so into it they didn't want to leave. Thanks to HASHIM ALQASSAB for pulling it off flawlessly.”</blockquote>
    <figcaption>Qasim Al Mahfoodh, Capsule Tahawul initiative, on the Arduino workshop for high schoolers</figcaption>
-  </figure>
-  <article class="card half">
+ </figure>
+ <div class="rail" id="rail">
+  <div class="track" id="track" tabindex="0" role="region" aria-label="Workshops, scroll sideways">
+  <article class="card slide">
    <div class="ic"><i aria-hidden="true" class="ph-duotone ph-circuitry"></i></div>
    <span class="meta">Jul 25, 2026 · Saihat · 4 hours</span>
    <h3>Intro to Arduino for high school students</h3>
    <p>Microcontrollers, C++ basics, sensors and motors through small hands on builds. Delivered with Capsule Tahawul and Fatimah Hassan Alsaba Business Services, with a team of four teaching assistants.</p>
    <div class="chips"><span>Instructor</span><span>Arduino</span><span>C++</span><span>Arabic</span></div>
   </article>
-  <article class="card half">
+  <article class="card slide">
    <div class="ic"><i aria-hidden="true" class="ph-duotone ph-cpu"></i></div>
    <span class="meta">May 13–14, 2026 · IAU College of Computer Science</span>
    <h3>Arduino Fundamentals bootcamp</h3>
    <p>Two days of sessions on embedded programming, hands on projects and turning ideas into working electronics. Organized by the Programming Club and CCSIT Club with the Applied College Club and Technovators.</p>
    <div class="chips"><span>Presenter</span><span>Embedded</span><span>Bootcamp</span></div>
   </article>
-  <article class="card half">
+  <article class="card slide">
    <div class="ic"><i aria-hidden="true" class="ph-duotone ph-git-branch"></i></div>
    <span class="meta">Summer 2026 · Capsule Tahawul</span>
    <h3>Working well with GitHub</h3>
    <p>A guided session for web development trainees on version control, collaborating on code and documenting a project's progress on GitHub.</p>
    <div class="chips"><span>Session lead</span><span>Git</span><span>GitHub</span></div>
   </article>
-  <article class="card half">
+  <article class="card slide">
    <div class="ic"><i aria-hidden="true" class="ph-duotone ph-read-cv-logo"></i></div>
    <span class="meta">Summer 2026 · Capsule Tahawul</span>
    <h3>README files and a professional LinkedIn</h3>
    <p>Week three of the web development cooperative program: writing a README that explains setup and usage, and building a LinkedIn presence that opens doors. Co presented.</p>
    <div class="chips"><span>Co presenter</span><span>Documentation</span><span>Career</span></div>
   </article>
+  </div>
+  <div class="rail-nav">
+   <button class="rb" type="button" data-d="-1" aria-label="Previous workshop"><i aria-hidden="true" class="ph ph-caret-left"></i></button>
+   <div class="dots" id="dots"></div>
+   <button class="rb" type="button" data-d="1" aria-label="Next workshop"><i aria-hidden="true" class="ph ph-caret-right"></i></button>
+  </div>
  </div>
 </section>
 
@@ -765,11 +794,31 @@ const certs=[
  ["ph-cube","3D Game Development with Unity","Programming Club, IAU · Sep 2024",""]
 ];
 document.getElementById('certlist').innerHTML=certs.map(([i,n,m,u,h])=>{
- const body=`<div class="ic"><i aria-hidden="true" class="ph-duotone ${i}"></i></div><div><h3>${n}</h3><p>${m}</p>${u?'<span class="v">Verify credential <i aria-hidden="true" class="ph ph-arrow-up-right"></i></span>':''}</div>`;
+ const body=`<div class="ic"><i aria-hidden="true" class="ph-duotone ${i}"></i></div><div><h3>${n}</h3><p>${m}</p>${u?'<span class="v">Verify credential <i aria-hidden="true" class="ph ph-arrow-up-right"></i></span>':'<span class="v nv">No online verification link</span>'}</div>`;
  return u?`<a class="cert${h?' hot':''}" href="${u}" target="_blank" rel="noopener">${body}</a>`:`<div class="cert${h?' hot':''}">${body}</div>`;
 }).join('');
 
 
+
+// workshops rail: the centred card lights up, arrows and dots move one card, mouse can drag
+const track=document.getElementById('track'),slides=[...track.children],dots=document.getElementById('dots'),rbs=[...document.querySelectorAll('.rb')];
+let idx=0;
+dots.innerHTML=slides.map((s,i)=>`<button type="button" aria-label="Workshop ${i+1}"></button>`).join('');
+const db=[...dots.children];
+const goTo=i=>{i=Math.max(0,Math.min(slides.length-1,i));const r=slides[i].getBoundingClientRect(),c=track.getBoundingClientRect();track.scrollBy({left:r.left+r.width/2-c.left-c.width/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const mark=()=>{const c=track.getBoundingClientRect(),mid=c.left+c.width/2;let best=0,bd=1e9;slides.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});
+ idx=best;slides.forEach((s,i)=>s.classList.toggle('on',i===best));db.forEach((b,i)=>i===best?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));rbs[0].disabled=best===0;rbs[1].disabled=best===slides.length-1};
+let mt=0;track.addEventListener('scroll',()=>{cancelAnimationFrame(mt);mt=requestAnimationFrame(mark)},{passive:true});
+addEventListener('resize',mark);addEventListener('langchange',()=>requestAnimationFrame(()=>{goTo(idx);mark()}));
+rbs.forEach(b=>b.addEventListener('click',()=>goTo(idx+ +b.dataset.d)));
+db.forEach((b,i)=>b.addEventListener('click',()=>goTo(i)));
+slides.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==idx&&!moved)goTo(i)}));
+track.addEventListener('keydown',e=>{const rtl=document.dir==='rtl';if(e.key==='ArrowRight'){e.preventDefault();goTo(idx+(rtl?-1:1))}if(e.key==='ArrowLeft'){e.preventDefault();goTo(idx+(rtl?1:-1))}});
+let dr=null,moved=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dr={x:e.clientX,l:track.scrollLeft};moved=false});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.abs(dx)>5){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=dr.l-dx});
+addEventListener('pointerup',()=>{if(!dr)return;dr=null;if(moved){track.classList.remove('drag');goTo(idx);setTimeout(()=>moved=false,0)}});
+requestAnimationFrame(()=>{goTo(0);mark()});
 
 // back to top: fixed on the right, ring fills with scroll progress
 const tt=document.getElementById('totop');
@@ -910,7 +959,8 @@ const P=[
 [`TryHackMe training log`,`سجلي التدريبي على TryHackMe`],[`Hands on rooms I've completed and shared, from computer basics to real CVEs and the OWASP Top 10 2025.`,`غرف تطبيقية أكملتها وشاركتها، من أساسيات الحاسب إلى ثغرات CVE حقيقية و OWASP Top 10 2025.`],
 [`rooms completed`,`غرفة مكتملة`],[`module badges`,`شارات وحدات`],[`HOQ2006Hack on TryHackMe`,`HOQ2006Hack على TryHackMe`],
 [`Web attacks`,`هجمات الويب`],[`Real world exploits`,`استغلالات واقعية`],[`Defense and response`,`الدفاع والاستجابة`],[`Cryptography`,`التشفير`],[`Foundations`,`الأساسيات`],
-[`Verify credential`,`تحقق من الشهادة`],[`Founderz with Microsoft Learn · Dec 2026`,`Founderz مع Microsoft Learn · ديسمبر 2026`],[`Satr (منصة سطر) · Nov 2025`,`منصة سطر (Satr) · نوفمبر 2025`],[`Programming Club, IAU · Sep 2024`,`نادي البرمجة، جامعة الإمام عبدالرحمن بن فيصل · سبتمبر 2024`],
+[`Verify credential`,`تحقق من الشهادة`],[`No online verification link`,`لا يوجد رابط تحقق إلكتروني`],
+[`Workshops, scroll sideways`,`الورش، مرّر أفقيًا`],[`Previous workshop`,`الورشة السابقة`],[`Next workshop`,`الورشة التالية`],[`Workshop 1`,`الورشة 1`],[`Workshop 2`,`الورشة 2`],[`Workshop 3`,`الورشة 3`],[`Workshop 4`,`الورشة 4`],[`Founderz with Microsoft Learn · Dec 2026`,`Founderz مع Microsoft Learn · ديسمبر 2026`],[`Satr (منصة سطر) · Nov 2025`,`منصة سطر (Satr) · نوفمبر 2025`],[`Programming Club, IAU · Sep 2024`,`نادي البرمجة، جامعة الإمام عبدالرحمن بن فيصل · سبتمبر 2024`],
 // focus
 [`What I work on`,`ما أعمل عليه`],
 [`Vulnerability discovery, threat detection and purple team practice on TryHackMe and real targets in scope.`,`اكتشاف الثغرات ورصد التهديدات وممارسة الفريق البنفسجي على TryHackMe وعلى أهداف حقيقية ضمن النطاق المسموح.`],
