@@ -172,6 +172,32 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .dots button::before{content:"";width:8px;height:4px;border-radius:4px;background:var(--line);transition:width .4s var(--ease),background-color .4s var(--ease)}
 .dots button[aria-current]::before{width:24px;background:var(--cy);box-shadow:0 0 10px rgb(56 217 232/.6)}
 .cert .v.nv{color:var(--dim)}
+/* moments: endless photo strip */
+.mq{overflow:hidden;padding:16px 0 24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mq-set{display:flex;gap:24px;padding-inline-end:24px}
+@keyframes mq{to{translate:-50% 0}}
+@keyframes mqr{to{translate:50% 0}}
+[dir=rtl] .mq-track{animation-name:mqr}
+.mq:is(:hover,:focus-within,.hold) .mq-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-set[aria-hidden]{display:none}}
+/* From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/little-quail-42
+   MIT License, Copyright (c) gharsh11032000, gharsh11032000 (Harsh Gupta), D3OXY (Ishan)
+   Scoped as .qc, dark and cyan theme, the icon swapped for a photo */
+.qc{position:relative;flex:none;width:350px;aspect-ratio:16/9;background-color:var(--s1);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1000px;box-shadow:0 0 0 5px rgb(56 217 232/.18);transition:all .6s cubic-bezier(.175,.885,.32,1.275)}
+.qc__image{width:100%;height:100%;object-fit:cover;display:block;transition:all .6s cubic-bezier(.175,.885,.32,1.275)}
+.qc:is(:hover,:focus-within,.open){transform:scale(1.05);box-shadow:0 8px 16px rgb(56 217 232/.25),0 0 0 5px rgb(56 217 232/.35)}
+.qc__content{position:absolute;top:0;left:0;width:100%;height:100%;padding:20px;box-sizing:border-box;background-color:rgb(18 22 24/.94);transform:rotateX(-90deg);transform-origin:bottom;transition:all .6s cubic-bezier(.175,.885,.32,1.275);display:flex;flex-direction:column;align-items:flex-start}
+.qc:is(:hover,:focus-within,.open) .qc__content{transform:rotateX(0deg)}
+.qc:is(:hover,:focus-within,.open) .qc__image{scale:1.15;filter:blur(2px)}
+.qc__title{margin:0;font-size:20px;line-height:26px;color:var(--ink);font-weight:700}
+.qc__description{margin:8px 0 12px;font-size:13px;color:var(--dim);line-height:1.45}
+.qc__btns{display:flex;gap:8px;margin-top:auto}
+.qc__button{padding:10px 15px;border-radius:8px;background:var(--cy);border:1px solid var(--cy);color:#001417;font:600 13px/18px Geist,"IBM Plex Sans Arabic",sans-serif;text-decoration:none;transition:background-color .3s var(--ease)}
+.qc__button:hover{background:#7be6f0}
+.qc__button.secondary{background:transparent;color:var(--cy);border-color:#245a60}
+.qc__button.secondary:hover{border-color:var(--cy);background:rgb(56 217 232/.1)}
+@media(max-width:600px){.qc{width:280px}.qc__content{padding:14px}.qc__title{font-size:17px;line-height:22px}.qc__description{font-size:12px;margin:4px 0 8px}.qc__button{padding:8px 12px}}
 
 /* tryhackme */
 .thm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start;margin-bottom:16px}
@@ -580,6 +606,11 @@ skills_comp_cyber_5th/  barmajathon_3/
  </div>
 </section>
 
+<section id="moments" class="band" aria-labelledby="mh">
+ <div class="wrap"><div class="head"><h2 id="mh">Moments</h2><p>Snapshots from game jams, exhibitions, workshops and CTFs, taken from my LinkedIn posts.</p></div></div>
+ <div class="mq" id="mq"><div class="mq-track" id="mqt"></div></div>
+</section>
+
 <section id="certs" class="band wrap">
  <div class="head"><h2>Licenses and certifications</h2><p>Security first, then AI, Python and software design. Each link opens the issuer's own record.</p></div>
  <article class="card thm">
@@ -826,6 +857,25 @@ railEl.addEventListener('touchstart',()=>pause(6000),{passive:true});
 railEl.addEventListener('click',()=>{if(!railEl.matches(':hover'))pause(6000)});
 setInterval(()=>{if(!seen||hold||document.hidden||dr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;goTo(idx>=slides.length-1?0:idx+1)},3500);
 
+// moments: photos from my LinkedIn posts in an endless strip; hover or tap flips a card to its story
+const LI='https://www.linkedin.com/in/hashimalqassab/recent-activity/images/';
+const moments=[
+ ['ggj-last-decision','Last Decision','Our psychological horror game on the big screen at Global Game Jam 2026, where it took 2nd place.','#wins','See the win'],
+ ['ggj-stage','Global Game Jam 2026','48 hours of coding and design at KFUPM Gaming+.','#wins','See the win'],
+ ['arduino-kit','Arduino kit','Sensors wired on a breadboard from the Arduino sessions at Capsule Tahawul.','#teaching','Workshops'],
+ ['hello-world-tour','Hello World Tour','An exhibition on tech fields with the Programming Club, where I talked about IoT.','#experience','Experience'],
+ ['ggj-night','Game jam night','A night view from Global Game Jam 2026 at KFUPM Gaming+.','#wins','See the win'],
+ ['future-coders-stand','Future Coders','The Programming Club stand on a school visit called Future Coders.','#experience','Experience'],
+ ['future-coders-demo','Future Coders demo','A robot and code on show during the Future Coders school visit.','#experience','Experience'],
+ ['iau-ctf','IAU CTF 6','From IAU CTF 6, a capture the flag competition.','#certs','Training log']
+];
+const mCard=([img,t,d,href,lab])=>`<div class="qc" tabindex="0"><img class="qc__image" src="photos/${img}.webp" alt="${t}" width="640" height="360" loading="lazy"><div class="qc__content"><p class="qc__title">${t}</p><p class="qc__description">${d}</p><div class="qc__btns"><a class="qc__button" href="${href}">${lab}</a><a class="qc__button secondary" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div></div></div>`;
+const mset=moments.map(mCard).join('');
+const mqt=document.getElementById('mqt'),mq=document.getElementById('mq');
+mqt.innerHTML=`<div class="mq-set">${mset}</div><div class="mq-set" aria-hidden="true" inert>${mset}</div>`;
+mq.addEventListener('click',e=>{const c=e.target.closest('.qc');if(!c||e.target.closest('a'))return;const was=c.classList.contains('open');mq.querySelectorAll('.qc.open').forEach(x=>x.classList.remove('open'));c.classList.toggle('open',!was);mq.classList.toggle('hold',!was)});
+document.addEventListener('click',e=>{if(!mq.contains(e.target)){mq.querySelectorAll('.qc.open').forEach(x=>x.classList.remove('open'));mq.classList.remove('hold')}});
+
 // back to top: fixed on the right, ring fills with scroll progress
 const tt=document.getElementById('totop');
 const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;tt.classList.toggle('on',scrollY>400);tt.style.setProperty('--p',max>0?Math.min(1,scrollY/max):0)};
@@ -960,6 +1010,17 @@ const P=[
 [`We pitched <b>SmartGroot</b>, an AI and IoT system for plant nurseries that reads conditions in real time, works out what each plant actually needs instead of following a fixed schedule, estimates resource savings and flags faults early. Built for the smart nurseries challenge set by the National Center for Vegetation Cover Development and Combating Desertification, at a hackathon with Aramco as platinum sponsor.`,`قدّمنا <b>SmartGroot</b>، نظامًا يجمع الذكاء الاصطناعي وإنترنت الأشياء للمشاتل، يقرأ الظروف لحظيًا ويحدد ما يحتاجه كل نبات فعلًا بدل اتباع جدول ثابت، ويقدّر الوفر في الموارد وينبّه للأعطال مبكرًا. بنيناه لتحدي المشاتل الذكية الذي طرحه المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر، في هاكاثون كانت أرامكو راعيه البلاتيني.`],
 [`AI`,`ذكاء اصطناعي`],[`IoT`,`إنترنت الأشياء`],[`Team of five`,`فريق من خمسة`],[`Barmajathon 3`,`برمجثون 3`],
 [`Built the AI Math Solver, which reads math problems in plain language and solves them through the <span class="mono">HOQ_py</span> library.`,`بنيت حلّال الرياضيات بالذكاء الاصطناعي، الذي يقرأ المسائل الرياضية بلغة عادية ويحلّها عبر مكتبة <span class="mono">HOQ_py</span>.`],
+// moments
+[`Moments`,`لحظات`],[`Snapshots from game jams, exhibitions, workshops and CTFs, taken from my LinkedIn posts.`,`لقطات من مسابقات تطوير الألعاب والمعارض والورش ومسابقات CTF، من منشوراتي على LinkedIn.`],
+[`Our psychological horror game on the big screen at Global Game Jam 2026, where it took 2nd place.`,`لعبة الرعب النفسي التي بنيناها على الشاشة الكبيرة في Global Game Jam 2026، وحصلت على المركز الثاني.`],
+[`48 hours of coding and design at KFUPM Gaming+.`,`48 ساعة من البرمجة والتصميم في ⁦KFUPM Gaming+⁩.`],
+[`Arduino kit`,`عدة الأردوينو`],[`Sensors wired on a breadboard from the Arduino sessions at Capsule Tahawul.`,`حساسات موصولة على لوحة تجارب من جلسات الأردوينو في Capsule Tahawul.`],
+[`An exhibition on tech fields with the Programming Club, where I talked about IoT.`,`معرض عن المجالات التقنية بالمشاركة مع نادي البرمجة، تحدثت فيه عن إنترنت الأشياء.`],
+[`Game jam night`,`ليلة الـ Game Jam`],[`A night view from Global Game Jam 2026 at KFUPM Gaming+.`,`منظر ليلي من Global Game Jam 2026 في ⁦KFUPM Gaming+⁩.`],
+[`The Programming Club stand on a school visit called Future Coders.`,`جناح نادي البرمجة في زيارة مدرسية بعنوان Future Coders.`],
+[`Future Coders demo`,`عرض Future Coders`],[`A robot and code on show during the Future Coders school visit.`,`روبوت وكود معروضان خلال زيارة Future Coders المدرسية.`],
+[`From IAU CTF 6, a capture the flag competition.`,`من مسابقة IAU CTF 6 لالتقاط العلم.`],
+[`See the win`,`شاهد الإنجاز`],[`Training log`,`سجل التدريب`],
 // certifications
 [`Licenses and certifications`,`التراخيص والشهادات`],[`Security first, then AI, Python and software design. Each link opens the issuer's own record.`,`الأمن أولًا، ثم الذكاء الاصطناعي وبايثون وتصميم البرمجيات. كل رابط يفتح السجل الرسمي لدى الجهة المانحة.`],
 [`TryHackMe training log`,`سجلي التدريبي على TryHackMe`],[`Hands on rooms I've completed and shared, from computer basics to real CVEs and the OWASP Top 10 2025.`,`غرف تطبيقية أكملتها وشاركتها، من أساسيات الحاسب إلى ثغرات CVE حقيقية و OWASP Top 10 2025.`],
