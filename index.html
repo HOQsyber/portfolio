@@ -9,23 +9,24 @@
 <meta property="og:title" content="Hashim ALQassab · HOQ">
 <meta property="og:description" content="Cybersecurity and AI enthusiast. Vulnerability discovery, IoT, AI and database projects.">
 <link rel="icon" href="avatar.png">
+<script>try{if((new URLSearchParams(location.search).get('lang')||localStorage.getItem('hoq-lang'))==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
 :root{color-scheme:dark;--bg:#000;--s1:#181818;--s2:#1f1f1f;--s3:#272727;--line:#313131;--ink:#f2f4f5;--dim:#a3abb0;--cy:#38d9e8;--cy2:#0e3d42;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px Geist,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px Geist,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;touch-action:manipulation}
 .prog{position:fixed;inset:0 0 auto;height:2px;z-index:30;background:var(--cy);box-shadow:0 0 10px rgb(56 217 232/.6);transform-origin:0 50%;transform:scaleX(0)}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 img{max-width:100%}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
-.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.mono{font-family:"Geist Mono","IBM Plex Sans Arabic",ui-monospace,monospace}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .band{padding-block:clamp(48px,8vw,96px)}
 :focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:4px}
@@ -35,14 +36,26 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 /* nav */
 nav{position:sticky;top:16px;z-index:10;display:flex;justify-content:center;padding:0 16px}
 nav .bar{display:flex;align-items:center;gap:4px;padding:4px;border-radius:9999px;background:rgb(24 24 24/.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);flex-wrap:wrap;justify-content:center}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:9999px;text-decoration:none;font:500 14px/20px Geist,sans-serif;color:var(--dim);transition:color .3s var(--ease),background-color .3s var(--ease)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:9999px;text-decoration:none;font:500 14px/20px Geist,"IBM Plex Sans Arabic",sans-serif;color:var(--dim);transition:color .3s var(--ease),background-color .3s var(--ease)}
 nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--s3)}
 nav .home{gap:8px;color:var(--ink)}
 nav .home img{width:28px;height:28px;border-radius:9999px}
 nav .sm{display:none}
+nav .lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:9999px;border:1px solid #245a60;background:rgb(56 217 232/.08);color:var(--cy);font:600 14px/20px Geist,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+nav .lang:hover{background:rgb(56 217 232/.18);border-color:var(--cy)}
+nav .lang i{font-size:18px}
+
+/* arabic: right to left */
+[dir=rtl] .stage::after{background:linear-gradient(270deg,#000 0%,rgb(0 0 0/.75) 30%,rgb(0 0 0/0) 58%),radial-gradient(120% 90% at 30% 45%,transparent 45%,#000 92%),linear-gradient(transparent 70%,#000)}
+[dir=rtl] h1{background-image:linear-gradient(270deg,#fff,#9b9b9b);line-height:1.3}
+[dir=rtl] :is(h1,h2,.tag p,.quote blockquote,.sg-t){letter-spacing:0}
+[dir=rtl] h2,[dir=rtl] .tag p{line-height:1.35}
+[dir=rtl] .sg-t{font-size:1em}
+[dir=rtl] .links-s{direction:ltr;justify-content:flex-end}
+@media(min-width:601px){[dir=rtl] .wrap{padding-right:max(5vw,80px)}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;font:600 16px/24px Geist,sans-serif;text-decoration:none;transition:transform .2s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;font:600 16px/24px Geist,"IBM Plex Sans Arabic",sans-serif;text-decoration:none;transition:transform .2s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
 .btn:active{transform:scale(.98)}
 .pri{background:var(--cy);color:#001417}
 .pri:hover{background:#7be6f0}
@@ -72,7 +85,7 @@ h1{max-width:680px;font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1;
 .term .top{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--s2);border:1px solid var(--line);border-width:0 0 1px;font-size:12px;line-height:16px;color:var(--dim)}
 .term .top b{width:12px;height:12px;border-radius:9999px;background:var(--s3);border:1px solid var(--line)}
 .term .top span{margin-left:8px}
-.term pre{margin:0;padding:24px;font:400 14px/24px "Geist Mono",monospace;color:var(--dim);white-space:pre-wrap;min-height:416px;overflow-x:auto}
+.term pre{margin:0;padding:24px;font:400 14px/24px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--dim);white-space:pre-wrap;min-height:416px;overflow-x:auto}
 .term .p{color:var(--cy);text-shadow:0 0 10px rgb(56 217 232/.45)}
 .term .k{color:var(--ink)}
 .term .g{color:#7ee2a8}
@@ -109,25 +122,25 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .card h3{font-weight:500;font-size:20px;line-height:28px}
 .card p{color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.chips span{font:500 12px/16px Geist,sans-serif;padding:4px 8px;border-radius:9999px;border:1px solid var(--line);color:var(--dim)}
+.chips span{font:500 12px/16px Geist,"IBM Plex Sans Arabic",sans-serif;padding:4px 8px;border-radius:9999px;border:1px solid var(--line);color:var(--dim)}
 .stats{display:flex;gap:32px;flex-wrap:wrap}
 .stats div{display:flex;flex-direction:column}
-.stats b{font:600 36px/40px Geist,sans-serif;color:var(--ink)}
+.stats b{font:600 36px/40px Geist,"IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
 .stats small{font-size:14px;line-height:20px;color:var(--dim)}
 
 /* experience timeline */
-.tl{list-style:none;margin:0;padding:0 0 0 32px;position:relative;display:grid;gap:16px}
-.tl::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--cy),var(--line) 30%)}
+.tl{list-style:none;margin:0;padding:0;padding-inline-start:32px;position:relative;display:grid;gap:16px}
+.tl::before{content:"";position:absolute;inset-inline-start:7px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--cy),var(--line) 30%)}
 .tl>li{position:relative}
-.tl>li::before{content:"";position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:9999px;background:var(--bg);border:2px solid var(--line)}
+.tl>li::before{content:"";position:absolute;inset-inline-start:-32px;top:28px;width:16px;height:16px;border-radius:9999px;background:var(--bg);border:2px solid var(--line)}
 .tl>li.now::before{border-color:var(--cy);background:var(--cy2);box-shadow:0 0 0 4px rgb(56 217 232/.12)}
 .role{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start}
 .role .org{color:var(--dim);font-size:14px;line-height:20px;margin-top:4px}
-.role .when{font:400 12px/16px "Geist Mono",monospace;color:var(--dim);text-align:right;white-space:nowrap;padding-top:6px}
+.role .when{font:400 12px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--dim);text-align:end;white-space:nowrap;padding-top:6px}
 .now .when{color:var(--cy)}
 .sub{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sub li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:14px;line-height:20px}
-.sub li span:last-child{font-family:"Geist Mono",monospace;font-size:12px;line-height:20px;color:var(--dim)}
+.sub li span:last-child{font-family:"Geist Mono","IBM Plex Sans Arabic",monospace;font-size:12px;line-height:20px;color:var(--dim)}
 .sub b{font-weight:500}
 .sub small{display:block;color:var(--dim);font-size:14px;line-height:20px}
 
@@ -136,7 +149,7 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .quote .qm{font-size:40px;color:var(--cy);filter:drop-shadow(0 0 8px rgb(56 217 232/.6))}
 .quote blockquote{margin:12px 0 0;max-width:880px;font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.3;letter-spacing:-.01em}
 .quote figcaption{margin-top:16px;color:var(--dim);font-size:14px;line-height:20px}
-.meta{font:400 12px/16px "Geist Mono",monospace;color:var(--cy)}
+.meta{font:400 12px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--cy)}
 
 /* tryhackme */
 .thm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start;margin-bottom:16px}
@@ -144,11 +157,11 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .groups{display:grid;gap:16px}
 .groups div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .groups b{width:100%;font-weight:500;font-size:14px;line-height:20px}
-.groups span{font:500 12px/16px Geist,sans-serif;padding:4px 8px;border-radius:9999px;border:1px solid var(--line);color:var(--dim)}
+.groups span{font:500 12px/16px Geist,"IBM Plex Sans Arabic",sans-serif;padding:4px 8px;border-radius:9999px;border:1px solid var(--line);color:var(--dim)}
 .groups span.hot{border-color:#245a60;color:var(--cy)}
 
 /* wins */
-.win .rank{font:600 36px/40px Geist,sans-serif;color:var(--cy);text-shadow:0 0 10px rgb(56 217 232/.35)}
+.win .rank{font:600 36px/40px Geist,"IBM Plex Sans Arabic",sans-serif;color:var(--cy);text-shadow:0 0 10px rgb(56 217 232/.35)}
 .win .k{font-size:14px;line-height:20px;color:var(--dim)}
 
 /* certifications */
@@ -240,6 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .edu{grid-template-columns:minmax(0,1fr)}
  .hero,.contact .in{grid-template-columns:minmax(0,1fr)}
  .stage::after{background:linear-gradient(90deg,rgb(0 0 0/.7),rgb(0 0 0/.35) 60%,rgb(0 0 0/.15)),linear-gradient(transparent 35%,#000 60%)}
+ [dir=rtl] .stage::after{background:linear-gradient(270deg,rgb(0 0 0/.7),rgb(0 0 0/.35) 60%,rgb(0 0 0/.15)),linear-gradient(transparent 35%,#000 60%)}
  .card.big,.card.mid,.card.half{grid-column:span 6}.card.full{grid-template-columns:minmax(0,1fr)}
  .thm{grid-template-columns:minmax(0,1fr)}
  .focus{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -252,8 +266,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .focus,.edu{grid-template-columns:minmax(0,1fr)}
  .term pre{min-height:0;font-size:12px;line-height:20px;padding:16px}
  .role{grid-template-columns:minmax(0,1fr)}
- .role .when{text-align:left;padding-top:0}
- .tl{padding-left:24px}.tl>li::before{left:-24px}.tl::before{left:5px}
+ .role .when{text-align:start;padding-top:0}
+ .tl{padding-inline-start:24px}.tl>li::before{inset-inline-start:-24px}.tl::before{inset-inline-start:5px}
+ nav .lang{padding:8px 10px}
 }
 /* mini me */
 .buddy{position:fixed;left:0;bottom:0;z-index:25;width:0;height:0;pointer-events:none}
@@ -262,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy .bod.flip .spr{transform:scaleX(-1)}
 .buddy .bod:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:12px}
 .buddy .shadow{position:absolute;left:50%;bottom:2px;width:46px;height:8px;margin-left:-23px;border-radius:50%;background:radial-gradient(rgb(56 217 232/.35),transparent 70%);pointer-events:none}
-.buddy .say{position:absolute;bottom:calc(100% + 10px);left:var(--sl,0);transform:translateY(4px);opacity:0;white-space:nowrap;pointer-events:none;font:500 12px/16px "Geist Mono",monospace;color:var(--ink);background:rgb(10 16 18/.92);border:1px solid #245a60;border-radius:10px;padding:6px 10px;box-shadow:0 8px 24px rgb(0 0 0/.5);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.buddy .say{position:absolute;bottom:calc(100% + 10px);left:var(--sl,0);transform:translateY(4px);opacity:0;white-space:nowrap;pointer-events:none;font:500 12px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--ink);background:rgb(10 16 18/.92);border:1px solid #245a60;border-radius:10px;padding:6px 10px;box-shadow:0 8px 24px rgb(0 0 0/.5);transition:opacity .25s var(--ease),transform .25s var(--ease)}
 .buddy .say::after{content:"";position:absolute;left:var(--ax,50%);top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#245a60}
 .buddy .say.on{opacity:1;transform:none}
 .buddy .say b{color:var(--cy);font-weight:500}
@@ -281,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy .prop>*{position:absolute;z-index:2}
 .p-desk{left:-45px;bottom:0;animation:pin .35s var(--ease)}
 .p-desk .ln{transform-box:fill-box;transform-origin:left;animation:typ 2s steps(8) infinite}
-.p-glyph{font:500 10px/1 "Geist Mono",monospace;color:var(--cy);opacity:0;animation:rise 2.4s var(--ease) infinite}
+.p-glyph{font:500 10px/1 "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--cy);opacity:0;animation:rise 2.4s var(--ease) infinite}
 .p-rise{font-size:14px;color:var(--cy);opacity:0;animation:rise 3.3s var(--ease) infinite}
 .p-tab{left:-13px;bottom:36px;rotate:-6deg;animation:pin .3s var(--ease)}
 .p-phone{left:-6px;bottom:40px;rotate:-8deg;animation:pin .3s var(--ease)}
@@ -334,6 +349,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a href="#experience">Experience</a>
   <a href="#certs"><span class="lg">Certificates</span><span class="sm">Certs</span></a>
   <a href="#contact">Contact</a>
+  <button class="lang" id="lang" type="button"><i aria-hidden="true" class="ph ph-translate"></i><span lang="ar">ع</span></button>
  </div>
 </nav>
 
@@ -355,7 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
  </div>
 
- <div class="term" role="img" aria-label="Terminal window printing Hashim's profile: role, focus areas, wins and current work">
+ <div class="term" dir="ltr" role="img" aria-label="Terminal window printing Hashim's profile: role, focus areas, wins and current work">
   <div class="top"><b></b><b></b><b></b><span class="mono">hoq@qatif: ~</span></div>
 <pre id="tty"><span class="p">hoq@qatif:~$</span> <span class="k">whoami</span>
 Hashim ALQassab · "Green Hacker"
@@ -659,7 +675,7 @@ skills_comp_cyber_5th/  barmajathon_3/
  const draw=()=>{spr.style.backgroundPosition=`${-frame*SPR[anim][0]}px 0`};
  const place=()=>{bod.style.transform=`translate(${x}px,${-y}px)`;const k=innerWidth<600?.8:1,bw=bod.offsetWidth,sw=say.offsetWidth,cx=x+bw*k/2;const l=Math.max(8,Math.min(innerWidth-sw*k-8,cx-sw*k/2));say.style.setProperty('--sl',(l-x)/k+'px');say.style.setProperty('--ax',(cx-l)/k+'px');root.querySelector('.hide').style.transform=`translateX(${x+SPR[anim][0]*(innerWidth<600?.8:1)}px)`};
  const maxX=()=>innerWidth-SPR.run[0]-(innerWidth<600?16:32);
- const talk=(html,ms=2600)=>{say.innerHTML=html;place();say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),ms)};
+ const talk=(html,ms=2600)=>{say.innerHTML=window.HOQ_tr?HOQ_tr(html):html;place();say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),ms)};
  const rnd=(a,b)=>a+Math.random()*(b-a);
  // a "state" is {anim, frames:[[frame,ms],...], loop, dur, move, done}
  function go(s){state=s;state.i=0;state.t=0;state.el=0;setAnim(s.anim,s.frames[0][0])}
@@ -815,6 +831,179 @@ const secObs=new IntersectionObserver(es=>{
 ['top','work','experience','certs','contact'].forEach(id=>secObs.observe(document.getElementById(id)));
 }
 </script>
+<script>
+// English / Arabic switch: the page is written in English; this swaps every text for its Arabic version and flips the layout
+{
+const P=[
+// nav, hero
+[`Skip to content`,`تخطَّ إلى المحتوى`],[`Main`,`القائمة الرئيسية`],[`Projects`,`المشاريع`],[`Experience`,`الخبرات`],[`Certificates`,`الشهادات`],[`Certs`,`الشهادات`],[`Contact`,`تواصل`],
+[`HOQ avatar: a hooded hacker with cyan eyes`,`صورة HOQ الرمزية: هاكر بقلنسوة وعينين بلون سماوي`],
+[`Hashim ALQassab · هاشم القصاب<br>Qatif, Saudi Arabia`,`هاشم القصاب · Hashim ALQassab<br>القطيف، المملكة العربية السعودية`],
+[`I find the weak spots<br>before someone else does`,`أجد نقاط الضعف<br>قبل أن يجدها غيري`],
+[`Cybersecurity and AI enthusiast in my third year of Computer Information Systems. I lead operations and community at Capsule Tahawul, teach hands on tech workshops, and build the systems I want to protect: databases, IoT devices and AI tools.`,`شغوف بالأمن السيبراني والذكاء الاصطناعي، في سنتي الثالثة بتخصص نظم المعلومات الحاسوبية. أقود العمليات والمجتمع في Capsule Tahawul، وأقدّم ورش عمل تقنية تطبيقية، وأبني الأنظمة التي أريد حمايتها: قواعد البيانات وأجهزة إنترنت الأشياء وأدوات الذكاء الاصطناعي.`],
+[`Connect on LinkedIn`,`تواصل معي على LinkedIn`],[`See my projects`,`شاهد مشاريعي`],
+[`2nd place, Global Game Jam 2026`,`المركز الثاني، Global Game Jam 2026`],[`TryHackMe Pre Security certified`,`حاصل على شهادة Pre Security من TryHackMe`],[`Operations and Community Lead, Capsule Tahawul`,`قائد العمليات والمجتمع، Capsule Tahawul`],
+[`Terminal window printing Hashim's profile: role, focus areas, wins and current work`,`نافذة طرفية تعرض ملف هاشم: الدور ومجالات التركيز والإنجازات والعمل الحالي`],
+[`Mission`,`الرسالة`],
+// projects
+[`Featured projects`,`مشاريع مختارة`],[`Five builds that cover the stack I care about: teaching, data, hardware, AI and desktop software.`,`خمسة أعمال تغطي المجالات التي أهتم بها: التعليم والبيانات والعتاد والذكاء الاصطناعي وبرمجيات سطح المكتب.`],
+[`Arduino workshop guide`,`دليل ورشة الأردوينو`],
+[`An interactive Arabic companion page for the Intro to Arduino workshop I delivered at Capsule Tahawul. It takes beginners from zero to their first smart project: parts explained one by one, a tour of the Arduino IDE, four graded exercises, a cheat sheet and fixes for the six most common problems.`,`صفحة تفاعلية بالعربية ترافق ورشة مقدمة في الأردوينو التي قدّمتها في Capsule Tahawul. تأخذ المبتدئ من الصفر إلى أول مشروع ذكي: شرح القطع واحدة تلو الأخرى، وجولة في Arduino IDE، وأربعة تمارين متدرجة، وورقة مرجعية مختصرة، وحلول لأكثر ست مشكلات شيوعًا.`],
+[`Open the live guide`,`افتح الدليل`],[`Source`,`الكود المصدري`],[`GitHub stars, my most starred repo`,`نجمة على GitHub، أكثر مستودعاتي نجومًا`],[`sections`,`أقسام`],[`exercises`,`تمارين`],
+[`HC SR04 distance sensor`,`حساس المسافة HC SR04`],[`Buzzer alarm`,`إنذار بالصافرة`],[`Arabic`,`عربي`],
+[`Hospital Management System database`,`قاعدة بيانات نظام إدارة المستشفى`],
+[`A full MySQL design for running a hospital: patients, staff, appointments and records, with triggers and stored procedures that keep the data consistent.`,`تصميم كامل بـ MySQL لإدارة مستشفى: المرضى والموظفون والمواعيد والسجلات، مع Triggers وإجراءات مخزنة تحافظ على اتساق البيانات.`],
+[`tables`,`جدولًا`],[`queries`,`استعلامًا`],[`Schema design`,`تصميم المخطط`],[`Stored procedures`,`الإجراءات المخزنة`],
+[`AI Math Solver`,`حلّال الرياضيات بالذكاء الاصطناعي`],
+[`Reads a math problem in plain language, classifies the equation type with NLP and solves it. Ships as the <span class="mono">HOQ_py</span> library with a scientific calculator. Built for Barmajathon 3.`,`يقرأ المسألة الرياضية بلغة عادية، ويصنّف نوع المعادلة بمعالجة اللغة الطبيعية ثم يحلّها. يأتي على شكل مكتبة <span class="mono">HOQ_py</span> مع آلة حاسبة علمية. بنيته لمسابقة برمجثون 3.`],
+[`Competition`,`مسابقة`],[`Smart Home on Arduino`,`منزل ذكي بالأردوينو`],
+[`An IoT home with an RFID door lock, a PIR motion sensor, a stepper motor that opens an umbrella cover and an LCD status display.`,`منزل بتقنية إنترنت الأشياء فيه قفل باب بتقنية RFID، وحساس حركة PIR، ومحرك خطوي يفتح غطاء المظلة، وشاشة LCD لعرض الحالة.`],
+[`Sensors`,`حساسات`],
+[`A multi panel Java Swing desktop app that bundles a calculator, a currency converter, a notepad and text tools in one window.`,`تطبيق سطح مكتب متعدد اللوحات بـ Java Swing يجمع آلة حاسبة ومحوّل عملات ومفكرة وأدوات للنصوص في نافذة واحدة.`],
+[`Desktop`,`سطح المكتب`],
+// experience
+[`Training others, running student communities and shipping tech work for real teams, alongside my degree.`,`أدرّب الآخرين وأدير مجتمعات طلابية وأنجز أعمالًا تقنية لفرق حقيقية، إلى جانب دراستي الجامعية.`],
+[`Operations and Community Lead`,`قائد العمليات والمجتمع`],[`Capsule Tahawul initiative · Internship · Saihat, hybrid`,`مبادرة Capsule Tahawul · تدريب · سيهات، هجين`],
+[`I help run a tech training initiative whose free sessions range from Security+ prep to ethical hacking fundamentals. I completed its cooperative training program, run with Fatimah Hassan Alsaba Business Services, where I delivered the Intro to Arduino workshop, led sessions on GitHub and README writing for web development trainees, and supported other workshops.`,`أساعد في إدارة مبادرة تدريب تقني تتنوع جلساتها المجانية من التحضير لشهادة Security+ إلى أساسيات الاختراق الأخلاقي. أكملت برنامج التدريب التعاوني فيها، المقدَّم مع Fatimah Hassan Alsaba Business Services، وقدّمت خلاله ورشة مقدمة في الأردوينو، وقدت جلسات عن GitHub وكتابة ملفات README لمتدربي تطوير الويب، ودعمت ورشًا أخرى.`],
+[`Community`,`المجتمع`],[`Operations`,`العمليات`],[`Cooperative training`,`تدريب تعاوني`],[`Workshops`,`ورش عمل`],
+[`Technology and Digital Transformation Team Member`,`عضو فريق التقنية والتحول الرقمي`],[`منظومة لوبك (Lubak) · Part time · Remote`,`منظومة لوبك (Lubak) · دوام جزئي · عن بُعد`],
+[`Front end work for the team's digital transformation efforts.`,`عمل على الواجهات الأمامية ضمن جهود الفريق في التحول الرقمي.`],
+[`Student Advisor`,`مرشد طلابي`],[`Leen Training Center · Saihat, remote`,`Leen Training Center · سيهات، عن بُعد`],
+[`Guided students preparing for the Aramco Apprenticeship Program admission test, with academic support aimed at exam success.`,`أرشدت الطلاب المستعدين لاختبار القبول في برنامج Aramco Apprenticeship، مع دعم أكاديمي يهدف إلى اجتياز الاختبار بنجاح.`],
+[`Mentoring`,`إرشاد`],[`Student support`,`دعم الطلاب`],[`Marketing`,`تسويق`],
+[`Student club leadership`,`قيادة الأندية الطلابية`],[`Imam Abdulrahman Bin Faisal University · Dammam, hybrid`,`جامعة الإمام عبدالرحمن بن فيصل · الدمام، هجين`],
+[`Organized events and workshops across four university clubs, coordinating logistics and speakers.`,`نظّمت فعاليات وورش عمل في أربعة أندية جامعية، ونسّقت الجوانب اللوجستية والمتحدثين.`],
+[`Activities Committee Member`,`عضو لجنة الأنشطة`],[`CCSIT Club`,`نادي CCSIT`],[`AI and Robot Club`,`نادي الذكاء الاصطناعي والروبوت`],[`Deputy, Activities Committee`,`نائب رئيس لجنة الأنشطة`],[`Tech Entrepreneurship Club`,`نادي ريادة الأعمال التقنية`],[`Volunteer Hours and Membership Officer`,`مسؤول الساعات التطوعية والعضويات`],[`Programming Club`,`نادي البرمجة`],
+[`Volunteering`,`العمل التطوعي`],[`Exhibitions, speaking and peer support`,`معارض وإلقاء ودعم الأقران`],
+[`Projects team, Horizon Exhibition on smart cities`,`فريق المشاريع، معرض Horizon عن المدن الذكية`],
+[`AI and Robot Club booth · six zones from a smart traffic light to a smart home, in an event built on 750+ volunteer hours`,`جناح نادي الذكاء الاصطناعي والروبوت · ست مناطق من إشارة المرور الذكية إلى المنزل الذكي، في فعالية قامت على أكثر من 750 ساعة تطوعية`],
+[`Speaker, Data and Business Vision initiative`,`متحدث، مبادرة رؤية البيانات والأعمال`],[`CCSIT Club · shared tips on data analysis and AI with students`,`نادي CCSIT · شاركت الطلاب نصائح في تحليل البيانات والذكاء الاصطناعي`],
+[`Student Advisor, Academic Advising Friends`,`مرشد طلابي، أصدقاء الإرشاد الأكاديمي`],[`Imam Abdulrahman Bin Faisal University · helped students use the support platform and its resources`,`جامعة الإمام عبدالرحمن بن فيصل · ساعدت الطلاب على استخدام منصة الدعم ومواردها`],
+// teaching
+[`Workshops I've taught`,`ورش قدّمتها`],[`I learn by building, then I teach what I built. From high school students to university trainees.`,`أتعلّم بالبناء، ثم أعلّم ما بنيته. من طلاب المرحلة الثانوية إلى المتدربين الجامعيين.`],
+[`“The students were so into it they didn't want to leave. Thanks to HASHIM ALQASSAB for pulling it off flawlessly.”`,`«اندمج الطلاب لدرجة أنهم لم يرغبوا في المغادرة. شكرًا لهاشم القصاب على تقديمها بإتقان.»`],
+[`Qasim Al Mahfoodh, Capsule Tahawul initiative, on the Arduino workshop for high schoolers`,`Qasim Al Mahfoodh، مبادرة Capsule Tahawul، عن ورشة الأردوينو لطلاب الثانوية`],
+[`Jul 25, 2026 · Saihat · 4 hours`,`25 يوليو 2026 · سيهات · 4 ساعات`],[`Intro to Arduino for high school students`,`مقدمة في الأردوينو لطلاب الثانوية`],
+[`Microcontrollers, C++ basics, sensors and motors through small hands on builds. Delivered with Capsule Tahawul and Fatimah Hassan Alsaba Business Services, with a team of four teaching assistants.`,`المتحكمات الدقيقة وأساسيات C++ والحساسات والمحركات من خلال مشاريع تطبيقية صغيرة. قدّمتها مع Capsule Tahawul و Fatimah Hassan Alsaba Business Services، بمساعدة فريق من أربعة مساعدي تدريس.`],
+[`Instructor`,`مدرّب`],[`May 13–14, 2026 · IAU College of Computer Science`,`13 و14 مايو 2026 · كلية علوم الحاسب، جامعة الإمام عبدالرحمن بن فيصل`],[`Arduino Fundamentals bootcamp`,`معسكر أساسيات الأردوينو`],
+[`Two days of sessions on embedded programming, hands on projects and turning ideas into working electronics. Organized by the Programming Club and CCSIT Club with the Applied College Club and Technovators.`,`يومان من الجلسات في البرمجة المدمجة والمشاريع التطبيقية وتحويل الأفكار إلى دوائر إلكترونية تعمل. نظّمه نادي البرمجة ونادي CCSIT مع نادي الكلية التطبيقية و Technovators.`],
+[`Presenter`,`مقدّم`],[`Embedded`,`أنظمة مدمجة`],[`Bootcamp`,`معسكر تدريبي`],
+[`Summer 2026 · Capsule Tahawul`,`صيف 2026 · Capsule Tahawul`],[`Working well with GitHub`,`العمل باحترافية مع GitHub`],
+[`A guided session for web development trainees on version control, collaborating on code and documenting a project's progress on GitHub.`,`جلسة موجّهة لمتدربي تطوير الويب عن إدارة الإصدارات والتعاون على الكود وتوثيق تقدّم المشروع على GitHub.`],
+[`Session lead`,`قائد الجلسة`],[`README files and a professional LinkedIn`,`ملفات README وحساب LinkedIn احترافي`],
+[`Week three of the web development cooperative program: writing a README that explains setup and usage, and building a LinkedIn presence that opens doors. Co presented.`,`الأسبوع الثالث من البرنامج التعاوني لتطوير الويب: كتابة ملف README يشرح التثبيت والاستخدام، وبناء حضور على LinkedIn يفتح الأبواب. قدّمتها بالمشاركة.`],
+[`Co presenter`,`مقدّم مشارك`],[`Documentation`,`التوثيق`],[`Career`,`المسار المهني`],
+// wins
+[`Wins and hackathons`,`الإنجازات والهاكاثونات`],[`Competitions where I build under pressure with a team.`,`مسابقات أبني فيها تحت الضغط مع فريق.`],
+[`2nd place`,`المركز الثاني`],[`5th place`,`المركز الخامس`],[`Stage 1 cleared`,`تجاوزنا المرحلة الأولى`],[`Competitor`,`مشارك`],
+[`Global Game Jam 2026 at KFUPM Gaming+`,`Global Game Jam 2026 في ⁦KFUPM Gaming+⁩`],
+[`In 48 hours our team built <b>Last Decision</b>, a psychological horror game with a visual Turing test: players must tell real human memories from AI mimics to survive a corrupted system.`,`خلال 48 ساعة بنى فريقنا <b>Last Decision</b>، لعبة رعب نفسي فيها اختبار تورينغ بصري: على اللاعب أن يميّز ذكريات البشر الحقيقية من تقليد الذكاء الاصطناعي لينجو من نظام فاسد.`],
+[`Game jam`,`Game Jam`],[`48 hours`,`48 ساعة`],
+[`Technical Skills Competition, cybersecurity`,`مسابقة المهارات التقنية، الأمن السيبراني`],
+[`Ranked fifth across Qatif in the cybersecurity track, hosted by the Technical College in Qatif (TVTC).`,`المركز الخامس على مستوى القطيف في مسار الأمن السيبراني، باستضافة الكلية التقنية بالقطيف (TVTC).`],
+[`Cybersecurity`,`الأمن السيبراني`],[`AgentX Hackathon, Eastern Province`,`هاكاثون AgentX، المنطقة الشرقية`],
+[`We pitched <b>SmartGroot</b>, an AI and IoT system for plant nurseries that reads conditions in real time, works out what each plant actually needs instead of following a fixed schedule, estimates resource savings and flags faults early. Built for the smart nurseries challenge set by the National Center for Vegetation Cover Development and Combating Desertification, at a hackathon with Aramco as platinum sponsor.`,`قدّمنا <b>SmartGroot</b>، نظامًا يجمع الذكاء الاصطناعي وإنترنت الأشياء للمشاتل، يقرأ الظروف لحظيًا ويحدد ما يحتاجه كل نبات فعلًا بدل اتباع جدول ثابت، ويقدّر الوفر في الموارد وينبّه للأعطال مبكرًا. بنيناه لتحدي المشاتل الذكية الذي طرحه المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر، في هاكاثون كانت أرامكو راعيه البلاتيني.`],
+[`AI`,`ذكاء اصطناعي`],[`IoT`,`إنترنت الأشياء`],[`Team of five`,`فريق من خمسة`],[`Barmajathon 3`,`برمجثون 3`],
+[`Built the AI Math Solver, which reads math problems in plain language and solves them through the <span class="mono">HOQ_py</span> library.`,`بنيت حلّال الرياضيات بالذكاء الاصطناعي، الذي يقرأ المسائل الرياضية بلغة عادية ويحلّها عبر مكتبة <span class="mono">HOQ_py</span>.`],
+// certifications
+[`Licenses and certifications`,`التراخيص والشهادات`],[`Security first, then AI, Python and software design. Each link opens the issuer's own record.`,`الأمن أولًا، ثم الذكاء الاصطناعي وبايثون وتصميم البرمجيات. كل رابط يفتح السجل الرسمي لدى الجهة المانحة.`],
+[`TryHackMe training log`,`سجلي التدريبي على TryHackMe`],[`Hands on rooms I've completed and shared, from computer basics to real CVEs and the OWASP Top 10 2025.`,`غرف تطبيقية أكملتها وشاركتها، من أساسيات الحاسب إلى ثغرات CVE حقيقية و OWASP Top 10 2025.`],
+[`rooms completed`,`غرفة مكتملة`],[`module badges`,`شارات وحدات`],[`HOQ2006Hack on TryHackMe`,`HOQ2006Hack على TryHackMe`],
+[`Web attacks`,`هجمات الويب`],[`Real world exploits`,`استغلالات واقعية`],[`Defense and response`,`الدفاع والاستجابة`],[`Cryptography`,`التشفير`],[`Foundations`,`الأساسيات`],
+[`Verify credential`,`تحقق من الشهادة`],[`Founderz with Microsoft Learn · Dec 2026`,`Founderz مع Microsoft Learn · ديسمبر 2026`],[`Satr (منصة سطر) · Nov 2025`,`منصة سطر (Satr) · نوفمبر 2025`],[`Programming Club, IAU · Sep 2024`,`نادي البرمجة، جامعة الإمام عبدالرحمن بن فيصل · سبتمبر 2024`],
+// focus
+[`What I work on`,`ما أعمل عليه`],
+[`Vulnerability discovery, threat detection and purple team practice on TryHackMe and real targets in scope.`,`اكتشاف الثغرات ورصد التهديدات وممارسة الفريق البنفسجي على TryHackMe وعلى أهداف حقيقية ضمن النطاق المسموح.`],
+[`Arduino builds that connect sensors, locks and motors, and the security questions that come with them.`,`مشاريع أردوينو تربط الحساسات والأقفال والمحركات، ومعها أسئلة الأمان التي تطرحها.`],
+[`AI systems`,`أنظمة الذكاء الاصطناعي`],[`NLP tools and AI agents that turn plain language and sensor data into decisions a program can act on.`,`أدوات معالجة اللغة الطبيعية ووكلاء ذكاء اصطناعي يحوّلون اللغة العادية وبيانات الحساسات إلى قرارات ينفّذها البرنامج.`],
+[`Database design`,`تصميم قواعد البيانات`],[`Normalized schemas, triggers and procedures that keep critical data correct.`,`مخططات مطبّعة و Triggers وإجراءات تحافظ على صحة البيانات الحساسة.`],
+// toolkit
+[`Toolkit`,`أدواتي`],[`Security tools first, then the languages and platforms I build with.`,`أدوات الأمن أولًا، ثم اللغات والمنصات التي أبني بها.`],
+[`Languages and tools: C++, Java, Python, HTML5, CSS3, JavaScript, React, MySQL, Git, Linux, Arduino, Unity, C#, Bash, Kali Linux, TryHackMe, Wireshark, Burp Suite, Metasploit, Hashcat, Snort`,`اللغات والأدوات: C++, Java, Python, HTML5, CSS3, JavaScript, React, MySQL, Git, Linux, Arduino, Unity, C#, Bash, Kali Linux, TryHackMe, Wireshark, Burp Suite, Metasploit, Hashcat, Snort`],
+[`Security`,`أمن`],[`Language`,`لغة`],[`Web`,`ويب`],[`Data`,`بيانات`],[`Workflow`,`سير العمل`],[`Platform`,`منصة`],[`Hardware`,`عتاد`],[`Games`,`ألعاب`],[`HTML and CSS`,`HTML و CSS`],
+// education
+[`Education`,`التعليم`],[`Sep 2024 – Present · third year`,`سبتمبر 2024 – الآن · السنة الثالثة`],[`BSc, Computer Information Systems`,`بكالوريوس نظم المعلومات الحاسوبية`],
+[`Imam Abdulrahman Bin Faisal University. Active member of the College of Computer Science Club, the Programming Club and the Health Club.`,`جامعة الإمام عبدالرحمن بن فيصل. عضو نشط في نادي كلية علوم الحاسب ونادي البرمجة والنادي الصحي.`],
+[`Hands on practice`,`تطبيق عملي`],[`Ethical hacking and bug bounty`,`الاختراق الأخلاقي وصيد الثغرات`],
+[`TryHackMe labs with Kali Linux, Burp Suite, Metasploit, Wireshark and Snort.`,`مختبرات TryHackMe باستخدام Kali Linux و Burp Suite و Metasploit و Wireshark و Snort.`],
+[`GitHub Skills and Microsoft Learn`,`GitHub Skills و Microsoft Learn`],[`Secure and modern GitHub workflows`,`سير عمل حديث وآمن على GitHub`],
+[`Earned the GitHub Foundations Part 1 trophy and Microsoft Learn badges for Git, Codespaces, GitHub Projects, Copilot, code scanning, pull requests and Markdown, plus hands on GitHub Skills exercises.`,`حصلت على كأس GitHub Foundations Part 1 وشارات Microsoft Learn في Git و Codespaces و GitHub Projects و Copilot وفحص الكود وطلبات الدمج و Markdown، إضافة إلى تمارين GitHub Skills التطبيقية.`],
+[`PR review`,`مراجعة PR`],[`Robot building and programming`,`بناء الروبوتات وبرمجتها`],
+[`A course with Future Skills from the Ministry of Communications and IT for nominated IAU and KFUPM students: programming a robot through turns, curves and a maze in Scratch and Python.`,`دورة مع Future Skills من وزارة الاتصالات وتقنية المعلومات لطلاب مرشحين من جامعة الإمام عبدالرحمن بن فيصل وجامعة الملك فهد للبترول والمعادن: برمجة روبوت ليجتاز المنعطفات والمنحنيات والمتاهة باستخدام Scratch و Python.`],
+// contact, footer
+[`Let's work on something secure`,`لنعمل معًا على شيء آمن`],
+[`Open to internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.`,`متاح للتدريب، والتعاون في أبحاث الأمن، والمشاريع الطلابية. LinkedIn أسرع طريقة للتواصل معي.`],
+[`Find me online`,`حساباتي على الإنترنت`],[`All links`,`كل الروابط`],[`All links on Linktree`,`كل الروابط على Linktree`],[`This site's source`,`الكود المصدري لهذا الموقع`],[`Source code of this site`,`الكود المصدري لهذا الموقع`],
+[`HOVER<br><br>TO<br><br>CONNECT`,`مرّر<br><br>المؤشر<br><br>للتواصل`],
+[`© 2026 Hashim ALQassab · HOQ`,`© 2026 هاشم القصاب · HOQ`],[`Back to top`,`العودة للأعلى`],
+[`Mini Hashim. Poke him`,`هاشم المصغّر. انقر عليه`],[`Hide mini Hashim`,`إخفاء هاشم المصغّر`],
+// mini me speech
+[`Hi, I'm mini <b>HOQ</b>`,`أهلًا، أنا <b>HOQ</b> المصغّر`],[`I'm fine. Found a bug though.`,`أنا بخير. لكن وجدت ثغرة.`],
+[`Hunting for weak spots…`,`أبحث عن نقاط الضعف…`],[`Running an <b>nmap</b> scan`,`أشغّل فحص <b>nmap</b>`],[`Reading the OWASP Top 10`,`أقرأ OWASP Top 10`],[`Wiring an Arduino`,`أوصّل أسلاك الأردوينو`],[`Pinging <b>localhost</b>`,`أرسل ping إلى <b>localhost</b>`],[`Reviewing a pull request`,`أراجع طلب دمج`],[`Coffee break ☕`,`استراحة قهوة ☕`],[`Patching a bug`,`أصلح ثغرة`],
+[`Welcome to my corner`,`أهلًا بك في ركني`],[`Shipping a <b>project</b>`,`أطلق <b>مشروعًا</b>`],[`Running a <b>security check</b>`,`أجري <b>فحصًا أمنيًا</b>`],[`Teaching <b>Arduino</b>`,`أدرّس <b>الأردوينو</b>`],[`Hackathon mode`,`وضع الهاكاثون`],[`Badge unlocked`,`حصلت على شارة جديدة`],[`Thinking about the next build`,`أفكر في المشروع القادم`],[`My <b>toolkit</b>`,`<b>أدواتي</b>`],[`Studying for finals`,`أذاكر للاختبارات النهائية`],[`Waiting for your message`,`بانتظار رسالتك`],
+[`Thanks for the ride!`,`شكرًا على التوصيلة!`],[`Put me down gently next time`,`أنزلني بلطف المرة القادمة`],[`Wheee!`,`ويييي!`],[`I can see my code from up there`,`أرى الكود من هنا فوق`]
+];
+const N=s=>s.replace(/\s+/g,' ').trim();
+const D=new Map(P.map(([e,a])=>[N(e),a]));
+const MO={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+const date=s=>/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b/.test(s)?s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,m=>MO[m]).replace('Present','الآن'):null;
+const tr=s=>D.get(N(s))||date(N(s));
+// special blocks with their own markup
+const TAG=`كل نظام له نقطة ضعف. <span class="c">أتعلّم كيف تنهار الأنظمة</span> لتبقى الأصول الرقمية للمؤسسات في أمان.`;
+const TTY=`<span class="p">hoq@qatif:~$</span> <span class="k">whoami</span>
+هاشم القصاب · "Green Hacker"
+قائد العمليات والمجتمع @ Capsule Tahawul
+
+<span class="p">hoq@qatif:~$</span> <span class="k">cat focus.txt</span>
+[+] اكتشاف الثغرات
+[+] الرصد المتقدم للتهديدات
+[+] الفريق البنفسجي والاختراق الأخلاقي
+[+] إنترنت الأشياء، أنظمة الذكاء الاصطناعي، تصميم قواعد البيانات
+
+<span class="p">hoq@qatif:~$</span> <span class="k">ls ~/wins</span>
+ggj2026_2nd_place/  agentx_smartgroot/
+skills_comp_cyber_5th/  barmajathon_3/
+
+<span class="p">hoq@qatif:~$</span> <span class="k">./status --now</span>
+<span class="g">studying</span>  نظم المعلومات الحاسوبية، السنة الثالثة
+<span class="g">learning</span>  صيد الثغرات
+<span class="p">hoq@qatif:~$</span> <span class="cur"></span>`;
+const SPECIAL={tagline:TAG,tty:TTY};
+const ATTRS=['aria-label','title','alt'];
+const btn=document.getElementById('lang');
+let saved=[],lang='en';
+function walk(el){
+ if(el.id==='lang'||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+ for(const a of ATTRS){const v=el.getAttribute(a);if(v){const t=tr(v);if(t){saved.push([el,a,v]);el.setAttribute(a,t)}}}
+ if(SPECIAL[el.id]){saved.push([el,'html',el.innerHTML]);el.innerHTML=SPECIAL[el.id];return}
+ if(el.children.length){const t=D.get(N(el.innerHTML));if(t){saved.push([el,'html',el.innerHTML]);el.innerHTML=t;return}}
+ for(const n of [...el.childNodes]){
+  if(n.nodeType===3){const v=n.nodeValue;if(!v.trim())continue;const t=tr(v);if(t){saved.push([n,'text',v]);n.nodeValue=v.match(/^\s*/)[0]+t+v.match(/\s*$/)[0]}}
+  else if(n.nodeType===1)walk(n);
+ }
+}
+function setBtn(){
+ const ar=lang==='ar';
+ btn.lastElementChild.textContent=ar?'EN':'ع';btn.lastElementChild.lang=ar?'en':'ar';
+ btn.setAttribute('aria-label',ar?'View this page in English':'عرض الصفحة بالعربية');btn.title=btn.getAttribute('aria-label');
+}
+function setLang(l,keep){
+ if(l===lang)return;lang=l;
+ const root=document.documentElement;
+ if(l==='ar'){walk(document.body);document.title='معرض أعمال هاشم القصاب'}
+ else{for(const[n,k,v]of saved.reverse()){if(k==='text')n.nodeValue=v;else if(k==='html')n.innerHTML=v;else n.setAttribute(k,v)}saved=[];document.title='Hashim ALQassab portfolio';
+  document.querySelectorAll('#tagline .w').forEach(w=>w.classList.add('on'))}
+ root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+ setBtn();
+ if(keep!==false)try{localStorage.setItem('hoq-lang',l)}catch(e){}
+ dispatchEvent(new Event('langchange'));dispatchEvent(new Event('resize'));
+}
+window.HOQ_tr=s=>lang==='ar'&&D.get(N(s))||s;
+btn.addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
+setBtn();
+if(document.documentElement.lang==='ar'){document.documentElement.lang='en';setLang('ar',false)}
+}
+</script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.min.js';
 const cv=document.getElementById('scene');
@@ -879,7 +1068,8 @@ if(renderer){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const vh=2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*9,vw=vh*cam.aspect;
-  if(w>960){baseX=vw*.25;baseY=-.1;rig.scale.setScalar(1)}else{baseX=vw*.22;baseY=vh*.3;rig.scale.setScalar(.6)}
+  const sg=document.documentElement.dir==='rtl'?-1:1;
+  if(w>960){baseX=sg*vw*.25;baseY=-.1;rig.scale.setScalar(1)}else{baseX=sg*vw*.22;baseY=vh*.3;rig.scale.setScalar(.6)}
   kick();
  };
  const frame=now=>{
@@ -904,6 +1094,7 @@ if(renderer){
  const heroObs=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()});
  heroObs.observe(cv);
  const ro=new ResizeObserver(size);ro.observe(cv);
+ addEventListener('langchange',size);
  size();
 }
 </script>
