@@ -197,6 +197,21 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .qc__button:hover{background:#7be6f0}
 .qc__button.secondary{background:transparent;color:var(--cy);border-color:#245a60}
 .qc__button.secondary:hover{border-color:var(--cy);background:rgb(56 217 232/.1)}
+/* same Uiverse card (D3OXY, MIT) on the workshops rail: icon face, content panel flips up from the bottom */
+.wf{padding:0;height:300px;overflow:hidden;perspective:1000px;box-shadow:0 0 0 5px rgb(56 217 232/.12);transition:opacity .5s var(--ease),scale .5s var(--ease),filter .5s var(--ease),border-color .3s var(--ease),box-shadow .6s cubic-bezier(.175,.885,.32,1.275),transform .6s cubic-bezier(.175,.885,.32,1.275)}
+.wf.on{box-shadow:0 0 0 5px rgb(56 217 232/.22),0 24px 60px -20px rgb(56 217 232/.35)}
+.wf:is(:hover,:focus-within,.open){transform:scale(1.05);box-shadow:0 8px 16px rgb(56 217 232/.25),0 0 0 5px rgb(56 217 232/.35)}
+.wf:hover{border-color:#245a60}
+.wf__face{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px;transition:all .6s cubic-bezier(.175,.885,.32,1.275)}
+.wf__face .ic{width:72px;height:72px;font-size:40px;border-radius:18px}
+.wf:is(:hover,:focus-within,.open) .wf__face{scale:0}
+.wf__content{position:absolute;inset:0;padding:20px;box-sizing:border-box;background-color:rgb(18 22 24/.97);transform:rotateX(-90deg);transform-origin:bottom;transition:all .6s cubic-bezier(.175,.885,.32,1.275);display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:thin}
+.wf:is(:hover,:focus-within,.open) .wf__content{transform:rotateX(0deg)}
+.wf__title{margin:0;font-size:18px;line-height:24px;color:var(--ink);font-weight:700}
+.slide .wf__description{margin:0;font-size:13px;line-height:20px;color:var(--dim)}
+.wf .chips{margin-top:0}
+.wf__btns{display:flex;gap:8px;margin-top:auto}
+@media(max-width:600px){.wf{height:340px}.wf__content{padding:16px}.slide .wf__description{font-size:12.5px;line-height:19px}}
 @media(max-width:600px){.qc{width:280px}.qc__content{padding:14px}.qc__title{font-size:17px;line-height:22px}.qc__description{font-size:12px;margin:4px 0 8px}.qc__button{padding:8px 12px}}
 
 /* tryhackme */
@@ -539,33 +554,41 @@ skills_comp_cyber_5th/  barmajathon_3/
  </figure>
  <div class="rail" id="rail">
   <div class="track" id="track" tabindex="0" role="region" aria-label="Workshops, scroll sideways">
-  <article class="card slide">
-   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-circuitry"></i></div>
-   <span class="meta">Jul 25, 2026 · Saihat · 4 hours</span>
-   <h3>Intro to Arduino for high school students</h3>
-   <p>Microcontrollers, C++ basics, sensors and motors through small hands on builds. Delivered with Capsule Tahawul and Fatimah Hassan Alsaba Business Services, with a team of four teaching assistants.</p>
-   <div class="chips"><span>Instructor</span><span>Arduino</span><span>C++</span><span>Arabic</span></div>
+  <article class="card slide wf" tabindex="-1">
+   <div class="wf__face"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-circuitry"></i></div><span class="meta">Jul 25, 2026 · Saihat · 4 hours</span><h3>Intro to Arduino for high school students</h3></div>
+   <div class="wf__content">
+    <p class="wf__title">Intro to Arduino for high school students</p>
+    <p class="wf__description">Microcontrollers, C++ basics, sensors and motors through small hands on builds. Delivered with Capsule Tahawul and Fatimah Hassan Alsaba Business Services, with a team of four teaching assistants.</p>
+    <div class="chips"><span>Instructor</span><span>Arduino</span><span>C++</span><span>Arabic</span></div>
+    <div class="wf__btns"><a class="qc__button" href="https://hoqsyber.github.io/intro-to-Arduino" target="_blank" rel="noopener">Workshop guide</a><a class="qc__button secondary" href="https://www.linkedin.com/in/hashimalqassab/recent-activity/all/" target="_blank" rel="noopener">LinkedIn</a></div>
+   </div>
   </article>
-  <article class="card slide">
-   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-cpu"></i></div>
-   <span class="meta">May 13–14, 2026 · IAU College of Computer Science</span>
-   <h3>Arduino Fundamentals bootcamp</h3>
-   <p>Two days of sessions on embedded programming, hands on projects and turning ideas into working electronics. Organized by the Programming Club and CCSIT Club with the Applied College Club and Technovators.</p>
-   <div class="chips"><span>Presenter</span><span>Embedded</span><span>Bootcamp</span></div>
+  <article class="card slide wf" tabindex="-1">
+   <div class="wf__face"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-cpu"></i></div><span class="meta">May 13–14, 2026 · IAU College of Computer Science</span><h3>Arduino Fundamentals bootcamp</h3></div>
+   <div class="wf__content">
+    <p class="wf__title">Arduino Fundamentals bootcamp</p>
+    <p class="wf__description">Two days of sessions on embedded programming, hands on projects and turning ideas into working electronics. Organized by the Programming Club and CCSIT Club with the Applied College Club and Technovators.</p>
+    <div class="chips"><span>Presenter</span><span>Embedded</span><span>Bootcamp</span></div>
+    <div class="wf__btns"><a class="qc__button secondary" href="https://www.linkedin.com/in/hashimalqassab/recent-activity/all/" target="_blank" rel="noopener">LinkedIn</a></div>
+   </div>
   </article>
-  <article class="card slide">
-   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-git-branch"></i></div>
-   <span class="meta">Summer 2026 · Capsule Tahawul</span>
-   <h3>Working well with GitHub</h3>
-   <p>A guided session for web development trainees on version control, collaborating on code and documenting a project's progress on GitHub.</p>
-   <div class="chips"><span>Session lead</span><span>Git</span><span>GitHub</span></div>
+  <article class="card slide wf" tabindex="-1">
+   <div class="wf__face"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-git-branch"></i></div><span class="meta">Summer 2026 · Capsule Tahawul</span><h3>Working well with GitHub</h3></div>
+   <div class="wf__content">
+    <p class="wf__title">Working well with GitHub</p>
+    <p class="wf__description">A guided session for web development trainees on version control, collaborating on code and documenting a project's progress on GitHub.</p>
+    <div class="chips"><span>Session lead</span><span>Git</span><span>GitHub</span></div>
+    <div class="wf__btns"><a class="qc__button" href="https://github.com/HOQsyber" target="_blank" rel="noopener">My GitHub</a><a class="qc__button secondary" href="https://www.linkedin.com/in/hashimalqassab/recent-activity/all/" target="_blank" rel="noopener">LinkedIn</a></div>
+   </div>
   </article>
-  <article class="card slide">
-   <div class="ic"><i aria-hidden="true" class="ph-duotone ph-read-cv-logo"></i></div>
-   <span class="meta">Summer 2026 · Capsule Tahawul</span>
-   <h3>README files and a professional LinkedIn</h3>
-   <p>Week three of the web development cooperative program: writing a README that explains setup and usage, and building a LinkedIn presence that opens doors. Co presented.</p>
-   <div class="chips"><span>Co presenter</span><span>Documentation</span><span>Career</span></div>
+  <article class="card slide wf" tabindex="-1">
+   <div class="wf__face"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-read-cv-logo"></i></div><span class="meta">Summer 2026 · Capsule Tahawul</span><h3>README files and a professional LinkedIn</h3></div>
+   <div class="wf__content">
+    <p class="wf__title">README files and a professional LinkedIn</p>
+    <p class="wf__description">Week three of the web development cooperative program: writing a README that explains setup and usage, and building a LinkedIn presence that opens doors. Co presented.</p>
+    <div class="chips"><span>Co presenter</span><span>Documentation</span><span>Career</span></div>
+    <div class="wf__btns"><a class="qc__button secondary" href="https://www.linkedin.com/in/hashimalqassab/recent-activity/all/" target="_blank" rel="noopener">LinkedIn</a></div>
+   </div>
   </article>
   </div>
   <div class="rail-nav">
@@ -837,7 +860,10 @@ let mt=0;track.addEventListener('scroll',()=>{cancelAnimationFrame(mt);mt=reques
 addEventListener('resize',mark);addEventListener('langchange',()=>requestAnimationFrame(()=>{goTo(idx);mark()}));
 rbs.forEach(b=>b.addEventListener('click',()=>goTo(idx+ +b.dataset.d)));
 db.forEach((b,i)=>b.addEventListener('click',()=>goTo(i)));
-slides.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==idx&&!moved)goTo(i)}));
+// tap: a side card slides to the centre, the centre card flips open or shut (links inside still work)
+const shut=()=>slides.forEach(s=>s.classList.remove('open'));
+slides.forEach((s,i)=>s.addEventListener('click',e=>{if(moved||e.target.closest('a'))return;if(i!==idx){shut();goTo(i);return}const o=!s.classList.contains('open');shut();s.classList.toggle('open',o);if(o)pause();else hold=false}));
+document.addEventListener('click',e=>{if(!track.contains(e.target)&&slides.some(s=>s.classList.contains('open'))){shut();hold=false}});
 track.addEventListener('keydown',e=>{const rtl=document.dir==='rtl';if(e.key==='ArrowRight'){e.preventDefault();goTo(idx+(rtl?-1:1))}if(e.key==='ArrowLeft'){e.preventDefault();goTo(idx+(rtl?1:-1))}});
 let dr=null,moved=false;
 track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dr={x:e.clientX,l:track.scrollLeft};moved=false});
@@ -855,7 +881,7 @@ railEl.addEventListener('focusin',()=>pause());
 railEl.addEventListener('focusout',()=>{if(!railEl.matches(':hover'))hold=false});
 railEl.addEventListener('touchstart',()=>pause(6000),{passive:true});
 railEl.addEventListener('click',()=>{if(!railEl.matches(':hover'))pause(6000)});
-setInterval(()=>{if(!seen||hold||document.hidden||dr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;goTo(idx>=slides.length-1?0:idx+1)},3500);
+setInterval(()=>{if(!seen||hold||track.querySelector('.open')||document.hidden||dr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;goTo(idx>=slides.length-1?0:idx+1)},3500);
 
 // moments: photos from my LinkedIn posts in an endless strip; hover or tap flips a card to its story
 const LI='https://www.linkedin.com/in/hashimalqassab/recent-activity/images/';
@@ -909,7 +935,7 @@ if(!reduce&&'IntersectionObserver' in window){
 }
 
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
-document.querySelectorAll('.card,.cert').forEach(el=>{
+document.querySelectorAll('.card:not(.wf),.cert').forEach(el=>{
  el.addEventListener('pointermove',e=>{
   if(!fine.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -1020,7 +1046,7 @@ const P=[
 [`The Programming Club stand on a school visit called Future Coders.`,`جناح نادي البرمجة في زيارة مدرسية بعنوان Future Coders.`],
 [`Future Coders demo`,`عرض Future Coders`],[`A robot and code on show during the Future Coders school visit.`,`روبوت وكود معروضان خلال زيارة Future Coders المدرسية.`],
 [`From IAU CTF 6, a capture the flag competition.`,`من مسابقة IAU CTF 6 لالتقاط العلم.`],
-[`See the win`,`شاهد الإنجاز`],[`Training log`,`سجل التدريب`],
+[`See the win`,`شاهد الإنجاز`],[`Workshop guide`,`دليل الورشة`],[`My GitHub`,`حسابي على GitHub`],[`Training log`,`سجل التدريب`],
 // certifications
 [`Licenses and certifications`,`التراخيص والشهادات`],[`Security first, then AI, Python and software design. Each link opens the issuer's own record.`,`الأمن أولًا، ثم الذكاء الاصطناعي وبايثون وتصميم البرمجيات. كل رابط يفتح السجل الرسمي لدى الجهة المانحة.`],
 [`TryHackMe training log`,`سجلي التدريبي على TryHackMe`],[`Hands on rooms I've completed and shared, from computer basics to real CVEs and the OWASP Top 10 2025.`,`غرف تطبيقية أكملتها وشاركتها، من أساسيات الحاسب إلى ثغرات CVE حقيقية و OWASP Top 10 2025.`],
