@@ -813,6 +813,18 @@ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dr={x
 addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.abs(dx)>5){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=dr.l-dx});
 addEventListener('pointerup',()=>{if(!dr)return;dr=null;if(moved){track.classList.remove('drag');goTo(idx);setTimeout(()=>moved=false,0)}});
 requestAnimationFrame(()=>{goTo(0);mark()});
+// autoplay: next card every 3.5s, back to the first after the last; pauses on hover, focus, touch, off screen or reduced motion
+const railEl=document.getElementById('rail');
+let seen=false,hold=false,holdT=0;
+const pause=ms=>{hold=true;clearTimeout(holdT);if(ms)holdT=setTimeout(()=>hold=false,ms)};
+new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(track);
+railEl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pause()});
+railEl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!railEl.contains(document.activeElement))hold=false});
+railEl.addEventListener('focusin',()=>pause());
+railEl.addEventListener('focusout',()=>{if(!railEl.matches(':hover'))hold=false});
+railEl.addEventListener('touchstart',()=>pause(6000),{passive:true});
+railEl.addEventListener('click',()=>{if(!railEl.matches(':hover'))pause(6000)});
+setInterval(()=>{if(!seen||hold||document.hidden||dr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;goTo(idx>=slides.length-1?0:idx+1)},3500);
 
 // back to top: fixed on the right, ring fills with scroll progress
 const tt=document.getElementById('totop');
