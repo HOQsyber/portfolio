@@ -138,6 +138,51 @@ h2{font-weight:600;font-size:clamp(30px,4vw,36px);line-height:1.1;letter-spacing
 .role .org{color:var(--dim);font-size:14px;line-height:20px;margin-top:4px}
 .role .when{font:400 12px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--dim);text-align:end;white-space:nowrap;padding-top:6px}
 .now .when{color:var(--cy)}
+/* experience console: role tabs on one side, the chosen role in a big panel */
+.xp{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.xp-tabs{position:relative;display:grid;gap:8px;padding-inline-start:16px}
+.xp-tabs::before{content:"";position:absolute;inset-inline-start:3px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.xp-bar{position:absolute;inset-inline-start:2px;width:4px;border-radius:4px;background:var(--cy);box-shadow:0 0 14px rgb(56 217 232/.8);transition:top .45s cubic-bezier(.175,.885,.32,1.275),height .45s var(--ease)}
+.xt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:center;text-align:start;padding:12px;border-radius:14px;border:1px solid transparent;background:none;color:var(--dim);cursor:pointer;font:inherit;transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.xt:hover{background:var(--s1);color:var(--ink);transform:translateX(4px)}
+[dir=rtl] .xt:hover{transform:translateX(-4px)}
+.xt[aria-selected=true]{background:var(--s1);border-color:#245a60;color:var(--ink);box-shadow:0 16px 40px -24px rgb(56 217 232/.6)}
+.xt .xi{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:var(--dim);background:var(--s2);border:1px solid var(--line);transition:color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.xt[aria-selected=true] .xi{color:var(--cy);background:linear-gradient(150deg,#1f727c,#0d3d43 45%,#041a1d);border-color:#245a60;box-shadow:0 8px 20px -8px rgb(56 217 232/.6)}
+.xt b{font-weight:500;font-size:14px;line-height:20px}
+.xt small{font:400 11.5px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--dim)}
+.xt .live{display:inline-flex;align-items:center;gap:6px;color:var(--cy)}
+.xt .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgb(56 217 232/.7);animation:xpPulse 2s infinite}
+@keyframes xpPulse{70%{box-shadow:0 0 0 7px rgb(56 217 232/0)}100%{box-shadow:0 0 0 0 rgb(56 217 232/0)}}
+.xp .tl{padding:0;display:block}
+.xp .tl::before,.xp .tl>li::before{display:none}
+.xp-panels>li[hidden]{display:none}
+.xp-panels>li:not([hidden]){animation:xpIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes xpIn{from{opacity:0;translate:0 14px;filter:blur(4px)}}
+.xp-panels .card{padding:32px;gap:20px;min-height:320px;overflow:hidden;background:radial-gradient(600px circle at 100% 0%,rgb(56 217 232/.08),transparent 55%),var(--s1)}
+[dir=rtl] .xp-panels .card{background:radial-gradient(600px circle at 0% 0%,rgb(56 217 232/.08),transparent 55%),var(--s1)}
+.xp-panels .card:hover{transform:none}
+.xp-panels .big-ic{position:absolute;inset-inline-end:-18px;bottom:-30px;font-size:170px;color:var(--cy);opacity:.06;pointer-events:none}
+.xp-panels h3{font-size:24px;line-height:32px;font-weight:600}
+.xp-panels .card>p{font-size:15.5px;line-height:26px}
+.xp-panels .role .when{padding:6px 10px;border-radius:9999px;border:1px solid var(--line);background:var(--s2)}
+.xp-panels .now .role .when{border-color:#245a60}
+.xp-panels .sub{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.xp-panels .sub li{flex-direction:column;justify-content:flex-start;gap:8px;padding:16px;transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.xp-panels .sub li:hover{border-color:#245a60;transform:translateY(-3px)}
+.xp-panels .sub li>span:last-child{font:400 11.5px/16px "Geist Mono","IBM Plex Sans Arabic",monospace;color:var(--cy)}
+@media(max-width:860px){
+ .xp{grid-template-columns:minmax(0,1fr);gap:16px}
+ .xp-tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;gap:8px}
+ .xp-tabs::-webkit-scrollbar{display:none}
+ .xp-tabs::before,.xp-bar{display:none}
+ .xt{flex:0 0 auto;max-width:240px;scroll-snap-align:start;border-color:var(--line)}
+ .xt:hover,[dir=rtl] .xt:hover{transform:none}
+ .xp-panels .card{padding:22px;min-height:0}
+ .xp-panels h3{font-size:20px;line-height:28px}
+ .xp-panels .card>p{font-size:15px;line-height:24px}
+}
+@media(prefers-reduced-motion:reduce){.xp-panels>li:not([hidden]){animation:none}.xt .live::before{animation:none}}
 .sub{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sub li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:14px;line-height:20px}
 .sub li span:last-child{font-family:"Geist Mono","IBM Plex Sans Arabic",monospace;font-size:12px;line-height:20px;color:var(--dim)}
@@ -513,23 +558,25 @@ skills_comp_cyber_5th/  barmajathon_3/
   <h2>Experience</h2>
   <p>Training others, running student communities and shipping tech work for real teams, alongside my degree.</p>
  </div>
- <ol class="tl">
-  <li class="now"><article class="card">
+ <div class="xp" id="xp">
+  <div class="xp-tabs" id="xptabs" role="tablist" aria-label="Roles" aria-orientation="vertical"></div>
+ <ol class="tl xp-panels">
+  <li class="now" data-ic="ph-users-three"><article class="card">
    <div class="role"><div><h3>Operations and Community Lead</h3><p class="org">Capsule Tahawul initiative · Internship · Saihat, hybrid</p></div><span class="when">Oct 2025 – Present</span></div>
    <p>I help run a tech training initiative whose free sessions range from Security+ prep to ethical hacking fundamentals. I completed its cooperative training program, run with Fatimah Hassan Alsaba Business Services, where I delivered the Intro to Arduino workshop, led sessions on GitHub and README writing for web development trainees, and supported other workshops.</p>
    <div class="chips"><span>Community</span><span>Operations</span><span>Cooperative training</span><span>Workshops</span></div>
   </article></li>
-  <li><article class="card">
+  <li data-ic="ph-code"><article class="card">
    <div class="role"><div><h3>Technology and Digital Transformation Team Member</h3><p class="org">منظومة لوبك (Lubak) · Part time · Remote</p></div><span class="when">Aug 2025 – Jan 2026</span></div>
    <p>Front end work for the team's digital transformation efforts.</p>
    <div class="chips"><span>React.js</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
   </article></li>
-  <li><article class="card">
+  <li data-ic="ph-student"><article class="card">
    <div class="role"><div><h3>Student Advisor</h3><p class="org">Leen Training Center · Saihat, remote</p></div><span class="when">Feb 2024 – Jan 2026</span></div>
    <p>Guided students preparing for the Aramco Apprenticeship Program admission test, with academic support aimed at exam success.</p>
    <div class="chips"><span>Mentoring</span><span>Student support</span><span>Marketing</span></div>
   </article></li>
-  <li><article class="card">
+  <li data-ic="ph-flag-banner"><article class="card">
    <div class="role"><div><h3>Student club leadership</h3><p class="org">Imam Abdulrahman Bin Faisal University · Dammam, hybrid</p></div><span class="when">Jan 2025 – Jun 2026</span></div>
    <p>Organized events and workshops across four university clubs, coordinating logistics and speakers.</p>
    <ul class="sub">
@@ -539,7 +586,7 @@ skills_comp_cyber_5th/  barmajathon_3/
     <li><span><b>Volunteer Hours and Membership Officer</b><small>Programming Club</small></span><span>Sep 2025 – Jan 2026</span></li>
    </ul>
   </article></li>
-  <li><article class="card">
+  <li data-ic="ph-hand-heart"><article class="card">
    <div class="role"><div><h3>Volunteering</h3><p class="org">Exhibitions, speaking and peer support</p></div><span class="when">2025 – 2026</span></div>
    <ul class="sub">
     <li><span><b>Projects team, Horizon Exhibition on smart cities</b><small>AI and Robot Club booth · six zones from a smart traffic light to a smart home, in an event built on 750+ volunteer hours</small></span><span>Apr 2026</span></li>
@@ -548,6 +595,7 @@ skills_comp_cyber_5th/  barmajathon_3/
    </ul>
   </article></li>
  </ol>
+ </div>
 </section>
 
 <section id="teaching" class="band wrap" aria-labelledby="th">
@@ -888,6 +936,25 @@ railEl.addEventListener('touchstart',()=>pause(6000),{passive:true});
 railEl.addEventListener('click',()=>{if(!railEl.matches(':hover'))pause(6000)});
 setInterval(()=>{if(!seen||hold||track.querySelector('.open')||document.hidden||dr||matchMedia('(prefers-reduced-motion: reduce)').matches)return;goTo(idx>=slides.length-1?0:idx+1)},3500);
 
+// experience console: one tab per role, arrows move between tabs, the bar slides to the chosen one
+{const xp=document.getElementById('xp'),tabs=document.getElementById('xptabs'),panes=[...xp.querySelectorAll('.xp-panels>li')];
+const bar=document.createElement('span');bar.className='xp-bar';bar.setAttribute('aria-hidden','true');
+panes.forEach((li,i)=>{const ic=li.dataset.ic,a=li.querySelector('article');li.id='xpp'+i;li.setAttribute('role','tabpanel');li.setAttribute('aria-labelledby','xpt'+i);
+ a.insertAdjacentHTML('afterbegin',`<i aria-hidden="true" class="ph-duotone ${ic} big-ic"></i>`);
+ const now=li.classList.contains('now');
+ tabs.insertAdjacentHTML('beforeend',`<button class="xt" type="button" role="tab" id="xpt${i}" aria-controls="xpp${i}"><span class="xi"><i aria-hidden="true" class="ph-duotone ${ic}"></i></span><b>${a.querySelector('h3').textContent}</b><small${now?' class="live"':''}>${a.querySelector('.when').textContent}</small></button>`)});
+tabs.append(bar);
+const bts=[...tabs.querySelectorAll('.xt')];
+const place=()=>{const b=bts.find(x=>x.getAttribute('aria-selected')==='true');if(b){bar.style.top=b.offsetTop+'px';bar.style.height=b.offsetHeight+'px'}};
+const show=(i,focus)=>{bts.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});panes.forEach((p,j)=>p.hidden=j!==i);place();
+ if(focus){bts[i].focus();bts[i].scrollIntoView({block:'nearest',inline:'nearest'})}};
+bts.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+tabs.addEventListener('keydown',e=>{const i=bts.indexOf(document.activeElement);if(i<0)return;const rtl=document.dir==='rtl';
+ const k={ArrowDown:1,ArrowUp:-1,ArrowRight:rtl?-1:1,ArrowLeft:rtl?1:-1}[e.key];
+ if(k){e.preventDefault();show((i+k+bts.length)%bts.length,true)}else if(e.key==='Home'){e.preventDefault();show(0,true)}else if(e.key==='End'){e.preventDefault();show(bts.length-1,true)}});
+addEventListener('resize',place);addEventListener('langchange',()=>requestAnimationFrame(place));
+show(0)}
+
 // moments: photos from my LinkedIn posts in an endless strip; hover or tap flips a card to its story
 const LI='https://www.linkedin.com/in/hashimalqassab/recent-activity/images/';
 const moments=[
@@ -940,7 +1007,7 @@ if(!reduce&&'IntersectionObserver' in window){
 }
 
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
-document.querySelectorAll('.card:not(.wf),.cert').forEach(el=>{
+document.querySelectorAll('.card:not(.wf),.cert').forEach(el=>{if(el.closest('.xp'))return;
  el.addEventListener('pointermove',e=>{
   if(!fine.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
