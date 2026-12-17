@@ -303,17 +303,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .buddy .say::after{content:"";position:absolute;left:var(--ax,50%);top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#245a60}
 .buddy .say.on{opacity:1;transform:none}
 .buddy .say b{color:var(--cy);font-weight:500}
-.buddy .hide{position:absolute;bottom:20px;left:6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--dim);display:grid;place-items:center;font-size:12px;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s var(--ease)}
-.buddy:hover .hide,.buddy:focus-within .hide{opacity:1}
 .buddy[hidden]{display:none}
 .buddy .spr{position:relative;z-index:1;transition:translate .35s var(--ease)}
 .buddy .say{z-index:4}
 .buddy .bod.sit .spr{translate:0 22px}
 .buddy .bod{touch-action:none;cursor:grab}
 .buddy.held .bod{cursor:grabbing}
-.buddy.held .shadow,.buddy.held .hide{opacity:0}
+.buddy.held .shadow{opacity:0}
 .buddy .bod.tall .say{bottom:calc(100% + 64px)}
-.buddy.acting .hide{opacity:0;pointer-events:none}
 .buddy .prop{position:absolute;left:50%;bottom:0;width:0;height:0;pointer-events:none}
 .buddy .prop>*{position:absolute;z-index:2}
 .p-desk{left:-45px;bottom:0;animation:pin .35s var(--ease)}
@@ -353,7 +350,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes cyc{0%,4%{opacity:0}8%,24%{opacity:1}28%,100%{opacity:0}}
 @keyframes page{0%,35%{transform:scaleX(1)}55%,90%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
 @media(max-width:600px){.buddy .bod{scale:.8}.buddy .say{font-size:11px}}
-@media(hover:none){.buddy .hide{opacity:.75}}
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
  .tag .w{opacity:1}
@@ -671,7 +667,6 @@ skills_comp_cyber_5th/  barmajathon_3/
   <span class="say" aria-hidden="true"></span>
   <span class="spr" aria-hidden="true"></span>
  </button>
- <button class="hide" type="button" aria-label="Hide mini Hashim"><i aria-hidden="true" class="ph ph-x"></i></button>
 </div>
 <script>
 {
@@ -702,7 +697,7 @@ skills_comp_cyber_5th/  barmajathon_3/
  let x=0,y=0,vy=0,drag=null,dragged=false,dir=1,anim='idle',frame=0,ft=0,seq=null,state=null,sayT=0,last=0,busy=false;
  const setAnim=(k,f=0)=>{anim=k;frame=f;const[w,h,n]=SPR[k];spr.style.width=w+'px';spr.style.height=h+'px';spr.style.backgroundImage=`url(sprites/${k}.webp)`;spr.style.backgroundSize=`${w*n}px ${h}px`;draw()};
  const draw=()=>{spr.style.backgroundPosition=`${-frame*SPR[anim][0]}px 0`};
- const place=()=>{bod.style.transform=`translate(${x}px,${-y}px)`;const k=innerWidth<600?.8:1,bw=bod.offsetWidth,sw=say.offsetWidth,cx=x+bw*k/2;const l=Math.max(8,Math.min(innerWidth-sw*k-8,cx-sw*k/2));say.style.setProperty('--sl',(l-x)/k+'px');say.style.setProperty('--ax',(cx-l)/k+'px');root.querySelector('.hide').style.transform=`translateX(${x+SPR[anim][0]*(innerWidth<600?.8:1)}px)`};
+ const place=()=>{bod.style.transform=`translate(${x}px,${-y}px)`;const k=innerWidth<600?.8:1,bw=bod.offsetWidth,sw=say.offsetWidth,cx=x+bw*k/2;const l=Math.max(8,Math.min(innerWidth-sw*k-8,cx-sw*k/2));say.style.setProperty('--sl',(l-x)/k+'px');say.style.setProperty('--ax',(cx-l)/k+'px')};
  const maxX=()=>innerWidth-SPR.run[0]-(innerWidth<600?16:32);
  const talk=(html,ms=2600)=>{say.innerHTML=window.HOQ_tr?HOQ_tr(html):html;place();say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),ms)};
  const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -763,7 +758,6 @@ skills_comp_cyber_5th/  barmajathon_3/
  const release=()=>{if(drag&&drag.on){vy=0;if(y<4){y=0;place();land()}else go({anim:'jump',frames:[[2,9999]],loop:true,grav:true})}drag=null};
  bod.addEventListener('pointerup',release);bod.addEventListener('pointercancel',release);
  bod.addEventListener('click',()=>{if(dragged){dragged=false;return}if(reduce.matches){talk(TASKS[Math.floor(Math.random()*TASKS.length)]);return}poke()});
- root.querySelector('.hide').addEventListener('click',()=>{root.hidden=true;state=null;clearProp()});
  addEventListener('resize',()=>{x=Math.min(x,maxX());place()});
  reduce.addEventListener('change',()=>location.reload());
 }
@@ -986,7 +980,7 @@ const P=[
 [`Find me online`,`حساباتي على الإنترنت`],[`All links`,`كل الروابط`],[`All links on Linktree`,`كل الروابط على Linktree`],[`This site's source`,`الكود المصدري لهذا الموقع`],[`Source code of this site`,`الكود المصدري لهذا الموقع`],
 [`HOVER<br><br>TO<br><br>CONNECT`,`مرّر<br><br>المؤشر<br><br>للتواصل`],
 [`© 2026 Hashim ALQassab · HOQ`,`© 2026 هاشم القصاب · HOQ`],[`Back to top`,`العودة للأعلى`],
-[`Mini Hashim. Poke him`,`هاشم المصغّر. انقر عليه`],[`Hide mini Hashim`,`إخفاء هاشم المصغّر`],
+[`Mini Hashim. Poke him`,`هاشم المصغّر. انقر عليه`],
 // mini me speech
 [`Hi, I'm mini <b>HOQ</b>`,`أهلًا، أنا <b>HOQ</b> المصغّر`],[`I'm fine. Found a bug though.`,`أنا بخير. لكن وجدت ثغرة.`],
 [`Hunting for weak spots…`,`أبحث عن نقاط الضعف…`],[`Running an <b>nmap</b> scan`,`أشغّل فحص <b>nmap</b>`],[`Reading the OWASP Top 10`,`أقرأ OWASP Top 10`],[`Wiring an Arduino`,`أوصّل أسلاك الأردوينو`],[`Pinging <b>localhost</b>`,`أرسل ping إلى <b>localhost</b>`],[`Reviewing a pull request`,`أراجع طلب دمج`],[`Coffee break ☕`,`استراحة قهوة ☕`],[`Patching a bug`,`أصلح ثغرة`],
