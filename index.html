@@ -487,6 +487,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .tag .w{opacity:1}
 }
 
+/* internship goal and fold away lists */
+.goal{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:6px 14px;border-radius:9999px;border:1px solid var(--edge);background:rgb(var(--cyr)/.08);color:var(--cy);font-size:14px;line-height:20px;font-weight:500}
+.goal .dot{width:8px;height:8px;border-radius:50%;background:var(--cy);flex:none}
+.more{margin-top:16px}
+.more>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--line);color:var(--ink);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;list-style:none;transition:border-color .3s var(--ease)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:hover{border-color:var(--cy)}
+.more>summary i{color:var(--cy);transition:rotate .3s var(--ease)}
+.more[open]>summary i{rotate:180deg}
+.more>summary .b,.more[open]>summary .a{display:none}
+.more[open]>summary .b{display:inline}
+.more[open]>summary{margin-bottom:16px}
+.groups .more{margin-top:0}.groups .more>div+div{margin-top:16px}
+
 /* ===== light theme (day): set by the switch, saved as hoq-theme ===== */
 [data-theme=light]{color-scheme:light;--bg:#f3f6f7;--s1:#fff;--s2:#f0f4f5;--s3:#e4ebee;--line:#d3dde1;--ink:#0d171a;--dim:#4f5f66;--cy:#0b8794;--cy2:#d3f1f4;--edge:#9fd3d9;--edge2:#7cc3cb;--fade:243 246 247}
 [data-theme=light] nav .bar{background:rgb(255 255 255/.78)}
@@ -630,10 +644,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
  <div>
   <div class="who"><img src="avatar.png" alt="HOQ avatar: a hooded hacker with cyan eyes" width="48" height="48"><span>Hashim ALQassab · هاشم القصاب<br>Qatif, Saudi Arabia</span></div>
+  <p class="goal"><span class="dot" aria-hidden="true"></span><span>Open to cybersecurity internships</span></p>
   <h1>I find the weak spots<br>before someone else does</h1>
-  <p class="lede">Cybersecurity and AI enthusiast in my third year of Computer Information Systems. I lead operations and community at Capsule Tahawul, teach hands on tech workshops, and build the systems I want to protect: databases, IoT devices and AI tools.</p>
+  <p class="lede">Third year Computer Information Systems student at Imam Abdulrahman Bin Faisal University. I train in TryHackMe labs, teach hands on tech workshops, and build the systems I want to protect: databases, IoT devices and AI tools.</p>
   <div class="ctas">
    <a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a>
+   <a class="btn sec" href="Hashim-ALQassab-CV.pdf" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-file-text"></i>View my CV</a>
    <a class="btn sec" href="#work">See my projects</a>
   </div>
   <div class="proof">
@@ -866,37 +882,29 @@ skills_comp_cyber_5th/  barmajathon_3/
    <div><b>Web attacks</b><a class="room hot" href="https://tryhackme.com/room/owasptopten2025two" target="_blank" rel="noopener"><img src="thm/owasptopten2025two.webp" alt="" width="28" height="28" loading="lazy"><span>OWASP Top 10 2025: Application Design Flaws</span></a><a class="room hot" href="https://tryhackme.com/room/owasptopten2025three" target="_blank" rel="noopener"><img src="thm/owasptopten2025three.webp" alt="" width="28" height="28" loading="lazy"><span>OWASP Top 10 2025: Insecure Data Handling</span></a><a class="room hot" href="https://tryhackme.com/room/owaspbrokenaccesscontrol" target="_blank" rel="noopener"><img src="thm/owaspbrokenaccesscontrol.webp" alt="" width="28" height="28" loading="lazy"><span>Broken Access Control</span></a></div>
    <div><b>Real world exploits</b><a class="room hot" href="https://tryhackme.com/room/monikerlink" target="_blank" rel="noopener"><img src="thm/monikerlink.webp" alt="" width="28" height="28" loading="lazy"><span>Moniker Link (CVE 2024 21413)</span></a><a class="room" href="https://tryhackme.com/room/attacks-on-ecrypted-files-aoc2025-asdfghj123" target="_blank" rel="noopener"><img src="thm/attacks-on-ecrypted-files-aoc2025-asdfghj123.webp" alt="" width="28" height="28" loading="lazy"><span>Passwords: A Cracking Christmas</span></a></div>
    <div><b>Defense and response</b><a class="room" href="https://tryhackme.com/room/introtologs" target="_blank" rel="noopener"><img src="thm/introtologs.webp" alt="" width="28" height="28" loading="lazy"><span>Intro to Logs</span></a><a class="room" href="https://tryhackme.com/room/introtoirandim" target="_blank" rel="noopener"><img src="thm/introtoirandim.webp" alt="" width="28" height="28" loading="lazy"><span>Intro to IR and IM</span></a><a class="room" href="https://tryhackme.com/room/networksecurityessentials" target="_blank" rel="noopener"><img src="thm/networksecurityessentials.webp" alt="" width="28" height="28" loading="lazy"><span>Network Security Essentials</span></a><a class="room" href="https://tryhackme.com/room/becomeadefender" target="_blank" rel="noopener"><img src="thm/becomeadefender.webp" alt="" width="28" height="28" loading="lazy"><span>Become a Defender</span></a><a class="room" href="https://tryhackme.com/room/securityengineerintro" target="_blank" rel="noopener"><img src="thm/securityengineerintro.webp" alt="" width="28" height="28" loading="lazy"><span>Security Engineer Intro</span></a></div>
+   <details class="more"><summary><span class="a">Show cryptography and foundations rooms</span><span class="b">Show less</span><i aria-hidden="true" class="ph ph-caret-down"></i></summary>
    <div><b>Cryptography</b><a class="room" href="https://tryhackme.com/room/encryptioncrypto101" target="_blank" rel="noopener"><img src="thm/encryptioncrypto101.webp" alt="" width="28" height="28" loading="lazy"><span>Encryption: Crypto 101</span></a><a class="room" href="https://tryhackme.com/room/cryptographyconcepts" target="_blank" rel="noopener"><img src="thm/cryptographyconcepts.webp" alt="" width="28" height="28" loading="lazy"><span>Cryptography Concepts</span></a><a class="room" href="https://tryhackme.com/room/theciatriad" target="_blank" rel="noopener"><img src="thm/theciatriad.webp" alt="" width="28" height="28" loading="lazy"><span>The CIA Triad</span></a></div>
    <div><b>Foundations</b><span class="room"><img src="thm/networkingconcepts.webp" alt="" width="28" height="28" loading="lazy"><span>Network Fundamentals module</span></span><a class="room" href="https://tryhackme.com/room/linuxshells" target="_blank" rel="noopener"><img src="thm/linuxshells.webp" alt="" width="28" height="28" loading="lazy"><span>Linux Fundamentals and Linux Shells</span></a><a class="room" href="https://tryhackme.com/room/windowsfundamentals1xbx" target="_blank" rel="noopener"><img src="thm/windowsfundamentals1xbx.webp" alt="" width="28" height="28" loading="lazy"><span>Windows Fundamentals</span></a><a class="room" href="https://tryhackme.com/room/operatingsystemsecurity" target="_blank" rel="noopener"><img src="thm/operatingsystemsecurity.webp" alt="" width="28" height="28" loading="lazy"><span>Operating System Security</span></a><a class="room" href="https://tryhackme.com/room/virtualisationbasics" target="_blank" rel="noopener"><img src="thm/virtualisationbasics.webp" alt="" width="28" height="28" loading="lazy"><span>Cloud and virtualisation</span></a></div>
+   </details>
   </div>
  </article>
  <div class="certs" id="certlist"></div>
-</section>
-
-<section class="band wrap" aria-labelledby="fh">
- <div class="head"><h2 id="fh">What I work on</h2></div>
- <div class="focus">
-  <div class="f"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-shield-check"></i></div><h3>Cybersecurity</h3><p>Vulnerability discovery, threat detection and purple team practice on TryHackMe and real targets in scope.</p></div>
-  <div class="f"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-cpu"></i></div><h3>IoT</h3><p>Arduino builds that connect sensors, locks and motors, and the security questions that come with them.</p></div>
-  <div class="f"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-brain"></i></div><h3>AI systems</h3><p>NLP tools and AI agents that turn plain language and sensor data into decisions a program can act on.</p></div>
-  <div class="f"><div class="ic"><i aria-hidden="true" class="ph-duotone ph-database"></i></div><h3>Database design</h3><p>Normalized schemas, triggers and procedures that keep critical data correct.</p></div>
- </div>
+ <details class="more"><summary><span class="a">Show 5 more certificates</span><span class="b">Show less</span><i aria-hidden="true" class="ph ph-caret-down"></i></summary><div class="certs" id="certmore"></div></details>
 </section>
 
 <section id="skills" class="band wrap">
  <div class="head">
   <h2>Toolkit</h2>
-  <p>Security tools first, then the languages and platforms I build with.</p>
+  <p>Security tools first, then the languages and platforms I use for IoT, AI and database work.</p>
  </div>
  <div class="stack" id="stack" role="img" aria-label="Languages and tools: C++, Java, Python, HTML5, CSS3, JavaScript, React, MySQL, Git, Linux, Arduino, Unity, C#, Bash, Kali Linux, TryHackMe, Wireshark, Burp Suite, Metasploit, Hashcat, Snort"></div>
- <div class="tools" id="tools"></div>
+ <details class="more"><summary><span class="a">Show tools by category</span><span class="b">Show less</span><i aria-hidden="true" class="ph ph-caret-down"></i></summary><div class="tools" id="tools"></div></details>
 </section>
 
 <section class="band wrap" aria-labelledby="eh">
  <div class="head"><h2 id="eh">Education</h2></div>
  <div class="edu">
   <div class="card"><span class="k">Sep 2024 – Present · third year</span><h3>BSc, Computer Information Systems</h3><p>Imam Abdulrahman Bin Faisal University. Active member of the College of Computer Science Club, the Programming Club and the Health Club.</p></div>
-  <div class="card"><span class="k">Hands on practice</span><h3>Ethical hacking and bug bounty</h3><p>TryHackMe labs with Kali Linux, Burp Suite, Metasploit, Wireshark and Snort.</p></div>
   <div class="card"><span class="k">GitHub Skills and Microsoft Learn</span><h3>Secure and modern GitHub workflows</h3><p>Earned the GitHub Foundations Part 1 trophy and Microsoft Learn badges for Git, Codespaces, GitHub Projects, Copilot, code scanning, pull requests and Markdown, plus hands on GitHub Skills exercises.</p><div class="links-s"><a href="https://github.com/HOQsyber/skills-introduction-to-codeql" target="_blank" rel="noopener">CodeQL</a><a href="https://github.com/HOQsyber/skills-getting-started-with-github-copilot" target="_blank" rel="noopener">Copilot</a><a href="https://github.com/HOQsyber/skills-review-pull-requests" target="_blank" rel="noopener">PR review</a><a href="https://github.com/HOQsyber/skills-introduction-to-git" target="_blank" rel="noopener">Git</a><a href="https://github.com/HOQsyber/skills-communicate-using-markdown" target="_blank" rel="noopener">Markdown</a></div></div>
   <div class="card"><span class="k">May 2025 · Robot Academy</span><h3>Robot building and programming</h3><p>A course with Future Skills from the Ministry of Communications and IT for nominated IAU and KFUPM students: programming a robot through turns, curves and a maze in Scratch and Python.</p></div>
  </div>
@@ -907,8 +915,8 @@ skills_comp_cyber_5th/  barmajathon_3/
  <div class="wrap in">
   <div>
    <h2>Let's work on something secure</h2>
-   <p class="lede">Open to internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.</p>
-   <div class="ctas"><a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a></div>
+   <p class="lede">Open to cybersecurity internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.</p>
+   <div class="ctas"><a class="btn pri" href="https://www.linkedin.com/in/hashimalqassab" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-linkedin-logo"></i>Connect on LinkedIn</a><a class="btn sec" href="Hashim-ALQassab-CV.pdf" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-file-text"></i>View my CV</a></div>
   </div>
   <!-- From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/smooth-crab-52
         MIT License, Copyright (c) Praashoo7 (Prashant)
@@ -947,7 +955,7 @@ skills_comp_cyber_5th/  barmajathon_3/
  const TASKS=['Hunting for weak spots…','Running an <b>nmap</b> scan','Reading the OWASP Top 10','Wiring an Arduino','Pinging <b>localhost</b>','Reviewing a pull request','Coffee break ☕','Patching a bug'];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  // one signature act per section: [bubble, prop]
- const ACTS={top:['Welcome to my corner','wave'],work:['Shipping a <b>project</b>','desk'],experience:['Running a <b>security check</b>','device'],teaching:['Teaching <b>Arduino</b>','board'],wins:['Hackathon mode','trophy'],certs:['Badge unlocked','badge'],fh:['Thinking about the next build','think'],skills:['My <b>toolkit</b>','orbit'],eh:['Studying for finals','book'],contact:['Waiting for your message','phone']};
+ const ACTS={top:['Welcome to my corner','wave'],work:['Shipping a <b>project</b>','desk'],experience:['Running a <b>security check</b>','device'],teaching:['Teaching <b>Arduino</b>','board'],wins:['Hackathon mode','trophy'],certs:['Badge unlocked','badge'],skills:['My <b>toolkit</b>','orbit'],eh:['Studying for finals','book'],contact:['Waiting for your message','phone']};
  const C='currentColor';
  const PROPS={
   desk:`<svg class="p-desk" viewBox="0 0 140 66" width="140" height="66"><rect x="94" y="2" width="44" height="31" rx="3" fill="#0a1214" stroke="${C}" stroke-width="1.4"/><rect x="97" y="5" width="38" height="25" rx="1.5" fill="#0d2629"/><g fill="${C}"><rect class="ln" x="100" y="9" width="22" height="2" rx="1"/><rect class="ln" x="103" y="14" width="26" height="2" rx="1" style="animation-delay:.5s"/><rect class="ln" x="103" y="19" width="16" height="2" rx="1" fill="#f6a7aa" style="animation-delay:1s"/><rect class="ln" x="100" y="24" width="20" height="2" rx="1" style="animation-delay:1.5s"/></g><rect x="112" y="33" width="8" height="6" fill="#1a2b2e"/><rect x="104" y="37" width="24" height="2" rx="1" fill="#1a2b2e"/><rect x="40" y="36" width="34" height="3" rx="1.5" fill="#2a4246"/><rect x="16" y="32" width="8" height="7" rx="1.5" fill="#e8f4f5"/><path d="M24 34h2a2 2 0 0 1 0 4h-2" fill="none" stroke="#e8f4f5" stroke-width="1.2"/><rect x="0" y="39" width="140" height="5" rx="2" fill="#16292c" stroke="${C}" stroke-opacity=".45"/><rect x="5" y="44" width="130" height="22" fill="#0b1416"/><rect x="5" y="44" width="130" height="1" fill="${C}" opacity=".18"/></svg><span class="p-glyph" style="left:52px;bottom:70px">&lt;/&gt;</span><span class="p-glyph" style="left:70px;bottom:66px;animation-delay:1.2s">{ }</span>`,
@@ -1059,10 +1067,12 @@ const certs=[
  ["ph-coffee","Fundamentals of OOP in Java","Satr (منصة سطر) · Nov 2025",""],
  ["ph-cube","3D Game Development with Unity","Programming Club, IAU · Sep 2024",""]
 ];
-document.getElementById('certlist').innerHTML=certs.map(([i,n,m,u,h])=>{
+const certCards=certs.map(([i,n,m,u,h])=>{
  const body=`<div class="ic"><i aria-hidden="true" class="ph-duotone ${i}"></i></div><div><h3>${n}</h3><p>${m}</p>${u?'<span class="v">Verify credential <i aria-hidden="true" class="ph ph-arrow-up-right"></i></span>':'<span class="v nv">No online verification link</span>'}</div>`;
  return u?`<a class="cert${h?' hot':''}" href="${u}" target="_blank" rel="noopener">${body}</a>`:`<div class="cert${h?' hot':''}">${body}</div>`;
-}).join('');
+});
+document.getElementById('certlist').innerHTML=certCards.slice(0,3).join('');
+document.getElementById('certmore').innerHTML=certCards.slice(3).join('');
 
 
 
@@ -1229,7 +1239,8 @@ const P=[
 [`HOQ avatar: a hooded hacker with cyan eyes`,`صورة HOQ الرمزية: هاكر بقلنسوة وعينين بلون سماوي`],
 [`Hashim ALQassab · هاشم القصاب<br>Qatif, Saudi Arabia`,`هاشم القصاب · Hashim ALQassab<br>القطيف، المملكة العربية السعودية`],
 [`I find the weak spots<br>before someone else does`,`أجد نقاط الضعف<br>قبل أن يجدها غيري`],
-[`Cybersecurity and AI enthusiast in my third year of Computer Information Systems. I lead operations and community at Capsule Tahawul, teach hands on tech workshops, and build the systems I want to protect: databases, IoT devices and AI tools.`,`شغوف بالأمن السيبراني والذكاء الاصطناعي، في سنتي الثالثة بتخصص نظم المعلومات الحاسوبية. أقود العمليات والمجتمع في Capsule Tahawul، وأقدّم ورش عمل تقنية تطبيقية، وأبني الأنظمة التي أريد حمايتها: قواعد البيانات وأجهزة إنترنت الأشياء وأدوات الذكاء الاصطناعي.`],
+[`Third year Computer Information Systems student at Imam Abdulrahman Bin Faisal University. I train in TryHackMe labs, teach hands on tech workshops, and build the systems I want to protect: databases, IoT devices and AI tools.`,`طالب في السنة الثالثة بتخصص نظم المعلومات الحاسوبية في جامعة الإمام عبدالرحمن بن فيصل. أتدرّب في مختبرات TryHackMe، وأقدّم ورش عمل تقنية تطبيقية، وأبني الأنظمة التي أريد حمايتها: قواعد البيانات وأجهزة إنترنت الأشياء وأدوات الذكاء الاصطناعي.`],
+[`Open to cybersecurity internships`,`متاح للتدريب في الأمن السيبراني`],[`View my CV`,`سيرتي الذاتية`],[`Show less`,`عرض أقل`],[`Show tools by category`,`عرض الأدوات حسب التصنيف`],[`Show 5 more certificates`,`عرض 5 شهادات أخرى`],[`Show cryptography and foundations rooms`,`عرض غرف التشفير والأساسيات`],
 [`Connect on LinkedIn`,`تواصل معي على LinkedIn`],[`See my projects`,`شاهد مشاريعي`],
 [`2nd place, Global Game Jam 2026`,`المركز الثاني، Global Game Jam 2026`],[`TryHackMe Pre Security certified`,`حاصل على شهادة Pre Security من TryHackMe`],[`Operations and Community Lead, Capsule Tahawul`,`قائد العمليات والمجتمع، Capsule Tahawul`],
 [`Terminal window printing Hashim's profile: role, focus areas, wins and current work`,`نافذة طرفية تعرض ملف هاشم: الدور ومجالات التركيز والإنجازات والعمل الحالي`],
@@ -1319,7 +1330,7 @@ const P=[
 [`AI systems`,`أنظمة الذكاء الاصطناعي`],[`NLP tools and AI agents that turn plain language and sensor data into decisions a program can act on.`,`أدوات معالجة اللغة الطبيعية ووكلاء ذكاء اصطناعي يحوّلون اللغة العادية وبيانات الحساسات إلى قرارات ينفّذها البرنامج.`],
 [`Database design`,`تصميم قواعد البيانات`],[`Normalized schemas, triggers and procedures that keep critical data correct.`,`مخططات مطبّعة و Triggers وإجراءات تحافظ على صحة البيانات الحساسة.`],
 // toolkit
-[`Toolkit`,`أدواتي`],[`Security tools first, then the languages and platforms I build with.`,`أدوات الأمن أولًا، ثم اللغات والمنصات التي أبني بها.`],
+[`Toolkit`,`أدواتي`],[`Security tools first, then the languages and platforms I use for IoT, AI and database work.`,`أدوات الأمن أولًا، ثم اللغات والمنصات التي أستخدمها في إنترنت الأشياء والذكاء الاصطناعي وقواعد البيانات.`],
 [`Languages and tools: C++, Java, Python, HTML5, CSS3, JavaScript, React, MySQL, Git, Linux, Arduino, Unity, C#, Bash, Kali Linux, TryHackMe, Wireshark, Burp Suite, Metasploit, Hashcat, Snort`,`اللغات والأدوات: C++, Java, Python, HTML5, CSS3, JavaScript, React, MySQL, Git, Linux, Arduino, Unity, C#, Bash, Kali Linux, TryHackMe, Wireshark, Burp Suite, Metasploit, Hashcat, Snort`],
 [`Security`,`أمن`],[`Language`,`لغة`],[`Web`,`ويب`],[`Data`,`بيانات`],[`Workflow`,`سير العمل`],[`Platform`,`منصة`],[`Hardware`,`عتاد`],[`Games`,`ألعاب`],[`HTML and CSS`,`HTML و CSS`],
 // education
@@ -1333,7 +1344,7 @@ const P=[
 [`A course with Future Skills from the Ministry of Communications and IT for nominated IAU and KFUPM students: programming a robot through turns, curves and a maze in Scratch and Python.`,`دورة مع Future Skills من وزارة الاتصالات وتقنية المعلومات لطلاب مرشحين من جامعة الإمام عبدالرحمن بن فيصل وجامعة الملك فهد للبترول والمعادن: برمجة روبوت ليجتاز المنعطفات والمنحنيات والمتاهة باستخدام Scratch و Python.`],
 // contact, footer
 [`Let's work on something secure`,`لنعمل معًا على شيء آمن`],
-[`Open to internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.`,`متاح للتدريب، والتعاون في أبحاث الأمن، والمشاريع الطلابية. LinkedIn أسرع طريقة للتواصل معي.`],
+[`Open to cybersecurity internships, security research collaborations and student projects. LinkedIn is the fastest way to reach me.`,`متاح للتدريب في الأمن السيبراني، والتعاون في أبحاث الأمن، والمشاريع الطلابية. LinkedIn أسرع طريقة للتواصل معي.`],
 [`Find me online`,`حساباتي على الإنترنت`],[`All links`,`كل الروابط`],[`All links on Linktree`,`كل الروابط على Linktree`],[`This site's source`,`الكود المصدري لهذا الموقع`],[`Source code of this site`,`الكود المصدري لهذا الموقع`],
 [`HOVER<br><br>TO<br><br>CONNECT`,`مرّر<br><br>المؤشر<br><br>للتواصل`],
 [`© 2026 Hashim ALQassab · HOQ`,`© 2026 هاشم القصاب · HOQ`],[`Back to top`,`العودة للأعلى`],
