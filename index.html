@@ -317,6 +317,9 @@ a.cert:hover{transform:translateY(-4px);border-color:var(--cy)}
 .cert h3{font-weight:500;font-size:16px;line-height:24px}
 .cert p{color:var(--dim);font-size:14px;line-height:20px;margin-top:4px}
 .cert .v{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;line-height:16px;color:var(--cy)}
+/* HMS logo tile: brand guide asks for navy, 40px or more, clear space and no effects */
+.card .ic.logo,.card:hover .ic.logo{width:64px;height:64px;border-radius:16px;background:#091420;box-shadow:0 0 0 1px #13243a;transform:none}
+.ic.logo::after{content:none}
 .cert .ic{width:44px;height:44px;font-size:22px;border-radius:12px}
 
 /* focus */
@@ -696,7 +699,7 @@ skills_comp_cyber_5th/  barmajathon_3/
  <div class="grid">
   <article class="card full">
    <div class="txt">
-    <div class="ic"><i aria-hidden="true" class="ph-duotone ph-first-aid-kit"></i></div>
+    <div class="ic logo"><img src="icons/hms.png" alt="" width="40" height="42"></div>
     <h3>Hospital Management System (HMS)</h3>
     <p>A hospital system built from the database to the building: a Java desktop app with six staff roles, a segmented hospital network, and a code review against OWASP ASVS 5.0 that lists what I fixed and what is still open. Explore it in an interactive site with a 3D model.</p>
     <div class="ctas" style="margin-top:0"><a class="btn sec" href="https://hmsforhoq.github.io/HMS_Public/" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-arrow-square-out"></i>Open the live site</a><a class="btn sec" href="https://github.com/HMSforHOQ/HMS_Public" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-github-logo"></i>Source</a><a class="btn sec" href="https://github.com/HMSforHOQ/HMS_Public/blob/main/app/SECURITY_REVIEW.md" target="_blank" rel="noopener"><i aria-hidden="true" class="ph ph-shield-check"></i>Security review</a></div>
