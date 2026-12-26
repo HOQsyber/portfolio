@@ -132,6 +132,21 @@ h1{max-width:680px;font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1;
 .tag .w{opacity:.3;transition:opacity .5s var(--ease)}
 .tag .w.on{opacity:1}
 .tag .c{color:var(--cy)}
+/* pinned mission line: the section holds still while scrolling lights the words (class added by script) */
+.tag.pin{height:150vh;height:150svh;padding-block:0;overflow:clip}
+.tag.pin::before{content:none}
+.tag.pin>.wrap{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;isolation:isolate}
+.tag.pin>.wrap::before{content:"";position:absolute;z-index:-1;left:50%;width:200vw;margin-left:-100vw;bottom:0;height:130%;background:linear-gradient(rgb(var(--cyr)/.25) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgb(var(--cyr)/.25) 1px,transparent 1px) 0 0/64px 64px;transform:perspective(900px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:grid 5s linear infinite}
+.tag.pin p{scale:calc(.88 + .12*var(--tp,0))}
+.tag.pin .w{transition-duration:.25s}
+
+/* scroll reveals: script hides what is still below the screen, then plays each one once as it enters */
+.sr{opacity:0}
+@media print{.sr{opacity:1}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+ .hero>div:not(.stage){animation:heroOut linear both;animation-timeline:view();animation-range:exit 40% exit 100%}
+}}
+@keyframes heroOut{to{opacity:.1;translate:0 48px;scale:.95}}
 
 /* section heads */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -1198,12 +1213,42 @@ if(!reduce&&'IntersectionObserver' in window){
    }else wrapWords(n);
   });
  };
- wrapWords(tg);
- const words=[...tg.querySelectorAll('.w')];
- const wordObs=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');wordObs.unobserve(e.target)}});
- },{rootMargin:'0px 0px -35% 0px'});
- words.forEach((w,i)=>{w.style.transitionDelay=(i%6)*60+'ms';wordObs.observe(w)});
+ // mission line: scroll position decides how many words are lit
+ const pinS=tg.closest('.tag');let words=[];
+ const light=()=>{const b=pinS.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.35-b.top)/(b.height-innerHeight*.85)));
+  tg.style.setProperty('--tp',p.toFixed(3));words.forEach((w,i)=>w.classList.toggle('on',p*words.length>i))};
+ const wrapTag=()=>{if(!tg.querySelector('.w'))wrapWords(tg);words=[...tg.querySelectorAll('.w')];light()};
+ pinS.classList.add('pin');wrapTag();
+ addEventListener('scroll',light,{passive:true});addEventListener('resize',light);addEventListener('langchange',wrapTag);
+
+ // reveals: each target plays once when it scrolls in; only translate, scale and opacity move, so hover tilt keeps working
+ const ease='cubic-bezier(.2,.8,.2,1)',rtl=()=>document.documentElement.dir==='rtl'?-1:1;
+ const play=(el,from,delay=0,duration=750,easing=ease)=>el.animate([{opacity:0,...from},{opacity:1,translate:'0 0',scale:'1'}],{duration,delay,easing,fill:'backwards'});
+ const count=b=>{const m=b.textContent.match(/^(\d+)(\D*)$/);if(!m)return;const end=+m[1],full=m[0],box=b.parentElement,t0=performance.now();
+  box.style.minWidth=box.offsetWidth+'px';
+  const done=()=>{b.textContent=full;box.style.minWidth=''},end_t=setTimeout(done,1500);
+  const step=n=>{const k=Math.min(1,(n-t0)/1100);if(k<1){b.textContent=Math.round(end*(1-(1-k)**3))+m[2];requestAnimationFrame(step)}else{clearTimeout(end_t);done()}};b.textContent='0'+m[2];requestAnimationFrame(step)};
+ const inner=(el,d)=>{const q=s=>[...el.querySelectorAll(s)];
+  q('.ic').forEach(x=>play(x,{scale:'.3'},d+180,600,'cubic-bezier(.3,1.6,.5,1)'));
+  q('.chips span,.groups>div>.room').forEach((x,i)=>play(x,{translate:'0 12px',scale:'.85'},d+260+Math.min(i,14)*45,450));
+  q('.stats b').forEach(b=>setTimeout(()=>count(b),d+120))};
+ const KIND=[
+  ['.head h2,.contact h2',{x:-40}],['.head p',{x:40}],
+  ['.grid>.card,.card.thm,.edu>.card,#certlist>.cert',{y:56,s:.95,inner:1}],
+  ['#xptabs',{x:-56}],['.xp-panels',{x:56}],
+  ['#rail',{y:56,s:.95}],['#mq',{y:40}],['#stack',{y:40,s:.95}],
+  ['.contact .lede,.contact .ctas',{y:28}],['#sgrid',{s:.8}]
+ ];
+ const how=new Map();
+ KIND.forEach(([s,k])=>document.querySelectorAll(s).forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92){how.set(el,k);el.classList.add('sr')}}));
+ const reveal=(el,d=0,move=true)=>{const k=how.get(el);if(!k)return;how.delete(el);srObs.unobserve(el);
+  if(move){const side=innerWidth>860?k.x||0:0;/* sideways moves would widen a phone page */play(el,{translate:side*rtl()+'px '+(k.y||(k.x&&!side?32:0))+'px',scale:String(k.s||1)},d);if(k.inner)inner(el,d)}
+  el.classList.remove('sr')};
+ const srObs=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(e.isIntersecting)reveal(e.target,i++*90)})},{rootMargin:'0px 0px -8% 0px'});
+ how.forEach((k,el)=>srObs.observe(el));
+ // keyboard focus and printing never meet hidden content
+ addEventListener('focusin',e=>{for(const el of [...how.keys()])if(el.contains(e.target))reveal(el,0,false)});
+ addEventListener('beforeprint',()=>[...how.keys()].forEach(el=>reveal(el,0,false)));
 }
 
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
